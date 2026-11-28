@@ -6,7 +6,7 @@ import {
   CalendarDays, Sparkles, ShieldCheck, Wand2, Users, Palette, Bell, Mail,
   MessageSquare, Clock, MapPin, RefreshCcw, Repeat, Layers, Globe2,
   Check, ArrowRight, ChevronDown, Brain, PlugZap, CalendarClock, BellRing,
-  BarChart3, FileText, LifeBuoy, Route, Moon, WifiOff, Vote,
+  BarChart3, FileText, LifeBuoy, Route, Moon, Vote,
 } from 'lucide-react'
 
 // ════════════════════════════════════════════════════════════
@@ -162,11 +162,6 @@ const DIFFERENTIATORS = [
     pain: 'Evenings and weekends quietly get colonised.',
     fix: 'Boundary rules — “protect my evenings / no-meeting Fridays” enforced automatically.',
   },
-  {
-    icon: WifiOff,
-    pain: 'Nothing works properly offline.',
-    fix: 'Local-first architecture — full function offline, clean reconciliation on reconnect.',
-  },
 ]
 
 // Everything else from the masterplan, in one scannable checklist
@@ -175,12 +170,11 @@ const MORE = [
   'Meeting polls — propose times, invitees vote, auto-books the winner',
   'Paid bookings by credit & debit card — invoices & auto-refunds',
   'Holiday & multi-country calendars, birthdays & weather on outdoor events',
-  'Home-screen & lock-screen widgets; Apple Watch & Wear OS complications',
   'Snooze, undo & bulk-edit on every event action',
-  'Privacy modes — “Busy”-only sharing, private & end-to-end-encrypted events',
+  'Privacy modes — “Busy”-only sharing and private events',
   'Layered reminders & quiet hours — respectful by default',
   'Installable PWA now; native iOS & Android apps to follow',
-  'Templates marketplace, a public API & an embeddable booking widget',
+  'On the roadmap: full offline mode, Apple Watch & Wear OS, end-to-end-encrypted events and a public API',
 ]
 
 const TIERS = [
@@ -252,7 +246,7 @@ const FAQS = [
   },
   {
     q: 'Does it work offline?',
-    a: 'Yes. Arwign Calendar is local-first — it works fully offline and reconciles cleanly when you reconnect. It installs as a PWA today, with native iOS and Android apps to follow.',
+    a: 'Not fully yet. Arwign Calendar installs as a web app (PWA) and needs a connection to load and sync. A full offline mode, plus native iOS and Android apps, are on the roadmap.',
   },
 ]
 
@@ -271,7 +265,7 @@ function ProductCTA({ center = false }: { center?: boolean }) {
         </Link>
       </div>
       <p className="text-[11px] mt-1 opacity-70" style={{ color: 'var(--text-muted)' }}>
-        Free forever plan · no card required · works offline.
+        Free forever plan · no card required.
       </p>
     </div>
   )

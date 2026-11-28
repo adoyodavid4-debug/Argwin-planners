@@ -5,7 +5,7 @@ import { loadTeamWorkspace } from '@/lib/calendar/team'
 import { loadTemplates } from '@/lib/calendar/templates'
 import TemplatesClient from './TemplatesClient'
 
-export const metadata: Metadata = { title: 'Event Templates — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Event Templates — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function TeamTemplatesRoute() {

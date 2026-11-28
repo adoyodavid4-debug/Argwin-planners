@@ -4,7 +4,7 @@ import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supab
 import BestReadsClient, { type SavedPost } from './BestReadsClient'
 
 export const metadata: Metadata = {
-  title: 'Best Reads — Arwign Planners',
+  title: { absolute: 'Best Reads — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

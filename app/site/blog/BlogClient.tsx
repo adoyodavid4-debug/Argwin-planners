@@ -125,9 +125,13 @@ export default function BlogClient({ posts, searchParams }: Props) {
 
   useEffect(() => { setVisible(6) }, [category, search])
 
-  const featured  = filtered[0]
-  const picks     = filtered.slice(1, 3)
-  const gridPosts = filtered.slice(3)
+  // Feature the newest SUBSTANTIAL post (4+ min read) from the latest few, so a
+  // short note never becomes the blog's lead story. Falls back to the newest.
+  const featuredIdx = Math.max(0, filtered.slice(0, 6).findIndex((p) => (p.readMins ?? 0) >= 4))
+  const featured  = filtered[featuredIdx]
+  const rest      = filtered.filter((_, i) => i !== featuredIdx)
+  const picks     = rest.slice(0, 2)
+  const gridPosts = rest.slice(2)
 
   const clearSearch = useCallback(() => setSearch(''), [])
 

@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGES } from '@/lib/seo'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import NewArrivalsClient, { type RelItem } from './NewArrivalsClient'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'New Arrivals — Fresh Digital & Printable Planners | Arwign',
+  title: { absolute: 'New Arrivals — Fresh Digital & Printable Planners | Arwign Planners' },
   description: 'Discover the newest digital and printable planners from Arwign. Fresh designs, just dropped — instant download, GoodNotes & Notability ready.',
   alternates: { canonical: 'https://www.arwignplanners.com/new-arrivals' },
   openGraph: {
     title: 'New Arrivals | Arwign Planners',
     description: 'The latest planners, just dropped. Fresh designs ready for instant download.',
+    images: DEFAULT_OG_IMAGES,
+    url: 'https://www.arwignplanners.com/new-arrivals',
   },
 }
 

@@ -21,17 +21,8 @@ export interface TestimonialsSectionProps {
   testimonials?: TestimonialInput[]
 }
 
-// Hardcoded fallback while real reviews accrue: kept deliberately small (1
-// featured + 1 supporting) and free of verification claims or invented stats.
-const FEATURED: Testimonial = {
-  name: 'Amara N.', role: 'iPad planner', rating: 5, product: 'Ultimate Digital Planner',
-  grad: 'linear-gradient(135deg,#B8A9D4,#7B6FAE)',
-  text: 'The hyperlinks make it so fast to navigate that I have finally stuck to a routine — and it looks lovely on my iPad every morning.',
-}
-
-const TESTIMONIALS: Testimonial[] = [
-  { name: 'Daniel K.', role: 'GoodNotes user', rating: 5, product: 'Budget Planner', grad: 'linear-gradient(135deg,#A0830E,#C4A538)', text: 'Downloaded it in seconds and had it set up in GoodNotes before my coffee was ready.' },
-]
+// No hardcoded fallback: only real customer testimonials (managed in
+// Admin → Testimonials) are ever shown. With none, the section is hidden.
 
 function Stars({ value, size = 14 }: { value: number; size?: number }) {
   return (
@@ -54,11 +45,10 @@ const DEFAULT_GRAD = 'linear-gradient(135deg,#A0830E,#C4A538)'
 export default function TestimonialsSection({ testimonials }: TestimonialsSectionProps = {}) {
   const reduce = useReducedMotion()
 
-  // DB testimonials win; hardcoded content is the fallback when the table is
-  // empty or the props are absent — the section never breaks.
-  let featured: Testimonial = FEATURED
-  let supporting: Testimonial[] = TESTIMONIALS
-  if (testimonials && testimonials.length > 0) {
+  if (!testimonials || testimonials.length === 0) return null
+  let featured: Testimonial
+  let supporting: Testimonial[]
+  {
     const mapped: Testimonial[] = testimonials.map((t) => ({
       name:    t.name,
       role:    t.role ?? '',

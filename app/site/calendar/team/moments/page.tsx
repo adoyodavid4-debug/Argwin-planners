@@ -5,7 +5,7 @@ import { loadTeamWorkspace } from '@/lib/calendar/team'
 import { loadMoments } from '@/lib/calendar/moments'
 import MomentsClient from './MomentsClient'
 
-export const metadata: Metadata = { title: 'Moments & Memories — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Moments & Memories — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function TeamMomentsRoute() {

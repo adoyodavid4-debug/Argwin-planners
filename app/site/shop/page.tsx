@@ -1,5 +1,6 @@
 // app/site/shop/page.tsx
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGES } from '@/lib/seo'
 import ShopClient from './ShopClient'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     title: 'Shop Premium Planners — Arwign Planners',
     description: 'Download premium digital and printable planners. GoodNotes, iPad, PDF ready.',
     url: 'https://www.arwignplanners.com/shop',
+    images: DEFAULT_OG_IMAGES,
   },
 }
 
@@ -43,7 +45,7 @@ export default async function ShopPage() {
     <>
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE },
-        { name: 'Shop', url: `${BASE}/site/shop` },
+        { name: 'Shop', url: `${BASE}/shop` },
       ]} />
       <ShopClient products={items} categories={usedCategories} featured={featured} />
     </>

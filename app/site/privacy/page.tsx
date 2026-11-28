@@ -1,23 +1,25 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
+import { LEGAL } from '@/lib/site-config'
 import LegalShell, { LSection } from '@/components/legal/LegalShell'
 
 const BASE = 'https://www.arwignplanners.com'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Privacy Policy',
   description: 'How Arwign Planners collects, uses, and protects your personal information, and the rights you have over your data (GDPR & CCPA).',
-  alternates: { canonical: `${BASE}/privacy` },
-}
+  path: '/privacy',
+})
 
 export default function PrivacyPage() {
   return (
     <LegalShell
       title="Privacy Policy"
-      updated="6 September 2026"
+      updated="28 November 2026"
       intro="Arwign Planners (“we”, “us”, “our”) respects your privacy. This policy explains what information we collect when you visit arwignplanners.com or buy from us, how we use it, who we share it with, and the choices and rights you have."
     >
       <LSection title="1. Who we are">
-        <p>Arwign Planners is a digital storefront selling downloadable and printable planners, notebooks, and related tools. For any privacy question, contact us at <a href="mailto:support@arwignplanners.com" style={{ color: 'var(--gold)' }}>support@arwignplanners.com</a>. We are the data controller for the information described here.</p>
+        <p>Arwign Planners is a digital storefront selling downloadable and printable planners, notebooks, and related tools. For any privacy question, contact us at <a href="mailto:support@arwignplanners.com" style={{ color: 'var(--gold)' }}>support@arwignplanners.com</a>. The data controller for the information described here is {LEGAL.sellerName ? <><strong>{LEGAL.sellerName}</strong>, trading as Arwign Planners{LEGAL.address ? <>, {LEGAL.address}</> : null}</> : <>Arwign Planners</>}.</p>
       </LSection>
 
       <LSection title="2. Information we collect">

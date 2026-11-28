@@ -5,7 +5,7 @@ import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import { loadMoments } from '@/lib/calendar/moments'
 import MomentsClient from './MomentsClient'
 
-export const metadata: Metadata = { title: 'Moments & Memories — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Moments & Memories — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function PlusMomentsRoute() {

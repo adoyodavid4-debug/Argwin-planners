@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadTeamWorkspace } from '@/lib/calendar/team'
 import BookingClient from './BookingClient'
 
-export const metadata: Metadata = { title: 'Team Booking Pages — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Team Booking Pages — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function TeamBookingRoute() {

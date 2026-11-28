@@ -10,7 +10,8 @@ import {
 } from '@/components/seo/JsonLd'
 import ProductDetailClient from './ProductDetailClient'
 import TrackView from '@/components/analytics/TrackView'
-import { descriptionExcerpt } from '@/lib/richtext'
+import { descriptionExcerpt, descriptionTagline } from '@/lib/richtext'
+import { productSizes, joinList } from '@/lib/product-specs'
 
 const BASE = 'https://www.arwignplanners.com'
 
@@ -25,7 +26,7 @@ async function getProduct(slug: string) {
       images, thumbnail, preview_pages, og_image,
       file_formats, planner_files, page_count, file_size_mb, delivery_type,
       is_bundle, bundle_items, is_new, is_bestseller, tags, category_id,
-      rating_avg, rating_count, status, updated_at,
+      rating_avg, rating_count, status, updated_at, meta_title, meta_description,
       category:categories(name, slug),
       product_faqs(question, answer, sort_order)
     `)
@@ -68,11 +69,13 @@ async function getReviews(productId: string) {
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = await getProduct(params.slug)
   if (!p) return { title: 'Product not found' }
-  const plainDesc = descriptionExcerpt(p.description, 160)
+  // Admin-written meta description wins; otherwise a clean ~155-char excerpt
+  // that ends on a sentence or whole word.
+  const plainDesc = (p.meta_description && p.meta_description.trim()) || descriptionExcerpt(p.description, 158)
   const ogImageUrl = p.og_image
-    ?? `${BASE}/api/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(descriptionExcerpt(p.description, 120))}&image=${encodeURIComponent(p.thumbnail ?? '')}`
+    ?? `${BASE}/api/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(descriptionTagline(p.description, 110))}&image=${encodeURIComponent(p.thumbnail ?? '')}`
   return {
-    title: p.title,
+    title: (p.meta_title && p.meta_title.trim()) || p.title,
     description: plainDesc,
     alternates: { canonical: `${BASE}/shop/${p.slug}` },
     openGraph: {
@@ -80,10 +83,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       description: plainDesc,
       url: `${BASE}/shop/${p.slug}`,
       images: [{ url: ogImageUrl, width: 1200, height: 630, alt: p.title }],
-      type: 'website',
+      siteName: 'Arwign Planners',
     },
+    // A single og:type (product). openGraph.type is left unset on purpose so
+    // Next.js doesn't emit a second, conflicting og:type="website".
     other: {
-      'og:type': 'og:product',
+      'og:type': 'product',
       'product:price:amount': String(p.price),
       'product:price:currency': p.currency ?? 'USD',
     },
@@ -105,11 +110,14 @@ export default async function ProductPage({ params }: Props) {
   ])
 
   const productUrl = `${BASE}/shop/${p.slug}`
+  const sizes = productSizes(p.planner_files, p.description)
   const howToSteps = [
     { name: 'Purchase & download', text: 'Add to cart, complete checkout — receive an instant download link.' },
     { name: 'Open the file', text: `Open the PDF in your preferred app (${(p.file_formats as string[] | null)?.join(', ') ?? 'PDF'}).` },
-    { name: 'Print or use digitally', text: 'Print at home in A4 or use on your iPad via GoodNotes / Notability.' },
-    { name: 'Plan your day', text: 'Fill in your priorities, tasks, and goals — one page at a time.' },
+    { name: 'Print or use digitally', text: sizes.length
+        ? `Print at home (${joinList(sizes)}) or use it on your tablet in GoodNotes / Notability.`
+        : 'Print it at home or use it on your tablet in GoodNotes / Notability.' },
+    { name: 'Start filling it in', text: 'Write on the pages with your stylus or a pen, and use the tabs to move between sections.' },
   ]
 
   // normalised, serialisable product for the client template

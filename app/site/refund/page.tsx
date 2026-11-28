@@ -1,23 +1,24 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import LegalShell, { LSection } from '@/components/legal/LegalShell'
 
 const BASE = 'https://www.arwignplanners.com'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Refund Policy',
   description: 'Our refund policy for digital downloads, including the Arwign Planners 30-day happiness guarantee and how to request help.',
-  alternates: { canonical: `${BASE}/refund` },
-}
+  path: '/refund',
+})
 
 export default function RefundPage() {
   return (
     <LegalShell
       title="Refund Policy"
-      updated="6 September 2026"
+      updated="28 November 2026"
       intro="We want you to love your planner. Because our products are instant digital downloads, we can’t offer refunds for change of mind — but our 30-day happiness guarantee means we’ll always make it right if something is wrong."
     >
       <LSection title="1. Digital products are non-returnable">
-        <p>Once a digital file has been delivered it can’t be “returned”, so <strong>all sales are generally final</strong>. Please read the product description — including formats, page count, and size (A4) — before you buy, and reach out with any questions first. We’re happy to help.</p>
+        <p>Once a digital file has been delivered it can’t be “returned”, so <strong>all sales are generally final</strong>. Please read the product description — including formats, page count, and the sizes included — before you buy, and reach out with any questions first. We’re happy to help.</p>
       </LSection>
 
       <LSection title="2. Our 30-day happiness guarantee">
@@ -44,7 +45,7 @@ export default function RefundPage() {
       </LSection>
 
       <LSection title="5. How refunds are processed">
-        <p>Approved refunds are returned to your original payment method (card, PayPal, or Paystack). It can take a few business days for your bank or provider to post the refund. If you believe you were charged in error, please contact us before opening a chargeback so we can resolve it quickly.</p>
+        <p>Approved refunds are returned to your original payment method (PayPal, or the card you paid with via Paystack). It can take a few business days for your bank or provider to post the refund. If you believe you were charged in error, please contact us before opening a chargeback so we can resolve it quickly.</p>
       </LSection>
     </LegalShell>
   )

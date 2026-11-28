@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import ResetPasswordClient from './ResetPasswordClient'
 
 export const metadata: Metadata = {
-  title: 'Set New Password — Arwign Planners',
+  title: { absolute: 'Set New Password — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

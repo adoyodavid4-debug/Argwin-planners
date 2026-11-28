@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Instagram, Youtube, Gift, FileText, Lightbulb, Percent, Rocket, Sparkles } from 'lucide-react'
 import NewsletterForm from '@/components/home/NewsletterForm'
 import CookieSettingsButton from '@/components/consent/CookieSettingsButton'
+import { CONTACT } from '@/lib/site-config'
 
 export interface FooterLink { label: string; href: string }
 
@@ -26,7 +27,6 @@ const footerLinks = {
     { label: 'Wellness Planners',  href: '/shop/category/wellness-planners' },
     { label: 'Planner Bundles',    href: '/shop/category/planner-bundles' },
     { label: 'ADHD Planners',      href: '/shop/category/adhd-planners' },
-    { label: 'Notion Templates',   href: '/shop/category/notion-templates' },
   ],
   company: [
     { label: 'About Arwign',       href: '/about' },
@@ -45,11 +45,11 @@ const footerLinks = {
 }
 
 const socials = [
-  { label: 'Instagram', href: 'https://instagram.com/arwignplanners', icon: Instagram },
-  { label: 'YouTube',   href: 'https://youtube.com/@arwignplanners',  icon: Youtube },
+  { label: 'Instagram', href: CONTACT.social.instagram, icon: Instagram },
+  { label: 'YouTube',   href: CONTACT.social.youtube, icon: Youtube },
   {
     label: 'Pinterest',
-    href: 'https://pinterest.com/arwignplanners',
+    href: CONTACT.social.pinterest,
     icon: () => (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738.098.119.112.224.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/>
@@ -58,7 +58,7 @@ const socials = [
   },
   {
     label: 'TikTok',
-    href: 'https://tiktok.com/@arwignplanners',
+    href: CONTACT.social.tiktok,
     icon: () => (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.79 1.53V6.77a4.85 4.85 0 01-1.02-.08z"/>
@@ -254,7 +254,7 @@ export default function Footer({
       <div className="border-t" style={{ borderColor: 'var(--border)' }}>
         <div className="container-site py-6 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-xs text-center md:text-left" style={{ color: 'var(--text-muted)' }}>
-            © {year} {brand}. All rights reserved. Premium Digital & Printable Planner & Notebook Shop.
+            {`© ${year} ${brand}. All rights reserved.`} Premium Digital &amp; Printable Planner &amp; Notebook Shop.
             <span aria-hidden className="mx-2">·</span>
             <CookieSettingsButton className="underline transition-colors hover:text-gold" style={{ color: 'var(--text-muted)' }} />
           </p>
@@ -264,11 +264,11 @@ export default function Footer({
             </span>
             <div className="rounded-lg border" style={{ borderColor: 'var(--border)', background: '#E8EAED', padding: '4px 10px' }}>
               <Image
-                src="/images/payments/accepted-methods.jpg"
-                alt="We accept Visa, Mastercard, PayPal and American Express"
-                width={736}
-                height={552}
-                style={{ width: 140, height: 'auto', display: 'block' }}
+                src="/images/payments/paypal-visa-mastercard.jpg"
+                alt="We accept PayPal, Visa and Mastercard"
+                width={420}
+                height={102}
+                style={{ width: 120, height: 'auto', display: 'block' }}
               />
             </div>
           </div>

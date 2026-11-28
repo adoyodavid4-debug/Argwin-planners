@@ -1,21 +1,32 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
+import { PAYMENTS, LEGAL, CONTACT } from '@/lib/site-config'
 import LegalShell, { LSection } from '@/components/legal/LegalShell'
 
 const BASE = 'https://www.arwignplanners.com'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'Terms of Service',
   description: 'The terms and conditions for using Arwign Planners and purchasing our digital and printable products.',
-  alternates: { canonical: `${BASE}/terms` },
-}
+  path: '/terms',
+})
 
 export default function TermsPage() {
   return (
     <LegalShell
       title="Terms of Service"
-      updated="6 September 2026"
+      updated="28 November 2026"
       intro="These Terms of Service (“Terms”) govern your use of arwignplanners.com and your purchase of our products. By using the site or placing an order, you agree to these Terms."
     >
+      <LSection title="Who we are">
+        <p>
+          {LEGAL.sellerName
+            ? <>The seller is <strong>{LEGAL.sellerName}</strong>, trading as Arwign Planners{LEGAL.address ? <>, {LEGAL.address}</> : null}. </>
+            : <>The seller is Arwign Planners. </>}
+          Contact: <a href={`mailto:${CONTACT.supportEmail}`}>{CONTACT.supportEmail}</a>.
+        </p>
+      </LSection>
+
       <LSection title="1. Our products">
         <p>Arwign Planners sells <strong>digital downloads</strong> (hyperlinked PDF planners and notebooks) and printable files. Products are delivered electronically — there is no physical item shipped unless a listing explicitly says so. After a successful payment, your download links are emailed to you and saved to your account.</p>
       </LSection>
@@ -27,7 +38,7 @@ export default function TermsPage() {
       <LSection title="3. Orders, pricing & payment">
         <ul>
           <li>Prices are shown in US dollars (USD) unless stated otherwise and may change at any time before purchase.</li>
-          <li>Payment is taken at checkout through our providers (PayPal or Paystack). Your order is confirmed once payment clears.</li>
+          <li>Payment is taken at checkout through our providers ({PAYMENTS.providers}). Your order is confirmed once payment clears.</li>
           <li>You are responsible for any taxes or fees that apply in your country.</li>
         </ul>
       </LSection>
@@ -67,7 +78,7 @@ export default function TermsPage() {
       </LSection>
 
       <LSection title="11. Changes & governing law">
-        <p>We may update these Terms from time to time; the “last updated” date shows the latest version, and continued use means you accept the changes. These Terms are governed by the laws applicable to Arwign Planners’ place of business, without regard to conflict-of-law rules.</p>
+        <p>We may update these Terms from time to time; the “last updated” date shows the latest version, and continued use means you accept the changes. These Terms are governed by {LEGAL.governingLaw ? <>the laws of {LEGAL.governingLaw}</> : <>the laws applicable to Arwign Planners’ place of business</>}, without regard to conflict-of-law rules. This does not take away any mandatory consumer protections you have under the law of the country where you live.</p>
       </LSection>
     </LegalShell>
   )

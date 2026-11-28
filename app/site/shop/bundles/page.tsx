@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGES } from '@/lib/seo'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { ItemListSchema, BreadcrumbSchema } from '@/components/seo/JsonLd'
 import BundlesClient from './BundlesClient'
@@ -34,12 +35,14 @@ async function getBundles() {
 }
 
 export const metadata: Metadata = {
-  title: 'Planner Bundles — Curated Collections | Arwign Planners',
-  description: 'Shop curated planner bundles built around what you\'re going through — calm & wellness, new motherhood, ADHD-friendly planning, student life, budgeting and more. Save up to 35% vs buying individually.',
+  title: { absolute: 'Planner Bundles — Curated Collections | Arwign Planners' },
+  description: 'Shop curated Arwign planner bundles: planners that work well together, priced below buying each one separately. Instant digital download.',
   alternates: { canonical: `${BASE}/shop/bundles` },
   openGraph: {
     title: 'Planner Bundles — Curated Collections | Arwign Planners',
     description: 'Curated planner collections for every life stage and need, at bundle savings.',
+    images: DEFAULT_OG_IMAGES,
+    url: `${BASE}/shop/bundles`,
   },
 }
 

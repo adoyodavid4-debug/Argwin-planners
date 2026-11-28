@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import BriefingClient from './BriefingClient'
 
-export const metadata: Metadata = { title: 'Daily Briefing — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Daily Briefing — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function BriefingRoute() {

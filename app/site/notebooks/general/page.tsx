@@ -9,7 +9,7 @@ export const revalidate = 600
 const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.arwignplanners.com'
 
 export const metadata: Metadata = {
-  title: 'General Notebooks — All Ready-Made Designs | Arwign Planners',
+  title: { absolute: 'General Notebooks — All Ready-Made Designs | Arwign Planners' },
   description: 'Browse every ready-made digital notebook in the Arwign collection. Pick a design, download instantly. GoodNotes & Notability ready.',
   alternates: { canonical: `${BASE_URL}/notebooks/general` },
   openGraph: {

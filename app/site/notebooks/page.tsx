@@ -16,7 +16,7 @@ const NOTEBOOK_FAQS = [
 ]
 
 export const metadata: Metadata = {
-  title: 'Digital Notebooks — Hyperlinked, GoodNotes Ready | Arwign Planners',
+  title: { absolute: 'Digital Notebooks — Hyperlinked, GoodNotes Ready | Arwign Planners' },
   description:
     'Beautifully designed digital and printable notebooks for journaling, project planning, study notes and creative work. Hyperlinked, GoodNotes & Notability ready, instant download.',
   alternates: { canonical: `${BASE_URL}/notebooks` },
@@ -45,7 +45,7 @@ export default async function NotebooksPage() {
     <>
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE_URL },
-        { name: 'Digital Notebooks', url: `${BASE_URL}/site/notebooks` },
+        { name: 'Digital Notebooks', url: `${BASE_URL}/notebooks` },
       ]} />
       <ItemListSchema
         name="Digital Notebooks"

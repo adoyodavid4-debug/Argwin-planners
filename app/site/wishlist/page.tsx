@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import WishlistClient from './WishlistClient'
 
 export const metadata: Metadata = {
-  title: 'Your Wishlist — Arwign Planners',
+  title: { absolute: 'Your Wishlist — Arwign Planners' },
   description: 'The planners and notebooks you’ve saved to your wishlist.',
   robots: { index: false, follow: false },
 }

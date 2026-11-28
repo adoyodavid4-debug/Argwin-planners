@@ -51,7 +51,7 @@ export async function GET() {
         .join('\n')
 
       return `  <url>
-    <loc>${BASE_URL}/site/shop/${escapeXml(product.slug)}</loc>
+    <loc>${BASE_URL}/shop/${escapeXml(product.slug)}</loc>
 ${imageTags}
   </url>`
     })

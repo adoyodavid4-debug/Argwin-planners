@@ -140,7 +140,7 @@ export default function ContentClient({ settings }: Props) {
       <SectionCard title="Announcement Bar" icon={Megaphone} hint="The gold strip at the very top of the storefront">
         <Field label="Announcement Text" hint="Keep it short — it renders on one line">
           <Input value={announcement} onChange={setAnnouncement}
-            placeholder="✦ Free instant download on all digital planners · Shop Now ✦" />
+            placeholder="✦ Instant download on every digital planner · Shop Now ✦" />
         </Field>
         <SaveButton loading={savingAnnouncement}
           onClick={() => save({ announcement_text: announcement.trim() }, setSavingAnnouncement)} />

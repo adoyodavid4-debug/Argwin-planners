@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { createServiceRoleClient, createServerSupabaseClient } from '@/lib/supabase/server'
 import { notFound, redirect } from 'next/navigation'
 
-export const metadata: Metadata = { title: 'Order Status — Arwign Planners', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Order Status — Arwign Planners' }, robots: { index: false, follow: false } }
 
 const STATUS_LABELS: Record<string, { label: string; desc: string; step: number }> = {
   pending_review: { label: 'Pending Review',    desc: 'Your order is being reviewed before printing.',              step: 1 },

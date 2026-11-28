@@ -9,7 +9,7 @@ import { redirect } from 'next/navigation'
 import { createServerSupabaseClient, createAdminClient } from '@/lib/supabase/server'
 import { TEAMS_MAX_SEATS } from '@/lib/calendar/plan'
 
-export const metadata: Metadata = { title: 'Join your team — Arwign Calendar', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Join your team — Arwign Calendar' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i

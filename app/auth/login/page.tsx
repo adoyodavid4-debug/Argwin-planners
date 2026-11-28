@@ -3,7 +3,7 @@ import { Suspense } from 'react'
 import LoginClient from './LoginClient'
 
 export const metadata: Metadata = {
-  title: 'Sign In — Arwign Planners',
+  title: { absolute: 'Sign In — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getPlanInfo, meetsPlan } from '@/lib/calendar/plan'
 import AnalyticsClient from './AnalyticsClient'
 
-export const metadata: Metadata = { title: 'Analytics · Arwign Calendar', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Analytics · Arwign Calendar' }, robots: { index: false, follow: false } }
 
 export default async function CalendarAnalyticsPage() {
   const supabase = createServerSupabaseClient()

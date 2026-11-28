@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import AnalyticsClient from './AnalyticsClient'
 
-export const metadata: Metadata = { title: 'Calendar Health — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Calendar Health — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function PlusAnalyticsRoute() {

@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 export const metadata: Metadata = {
-  title: 'Unsubscribed — Arwign Planners',
+  title: { absolute: 'Unsubscribed — Arwign Planners' },
   description: 'You have been unsubscribed from Arwign Planners marketing emails.',
   robots: { index: false, follow: false },
 }

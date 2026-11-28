@@ -42,18 +42,14 @@ export const TABS_OPTIONS: TabsOpt[] = [
 
 // TODO(spreads): replace with real interior renders when available.
 export interface Spread { src: string; alt: string; caption: string }
-export const SPREADS: Spread[] = [
-  { src: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=900&q=80', alt: 'Open notebook with weekly layout and a pen', caption: 'Hyperlinked weekly spread' },
-  { src: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=900&q=80', alt: 'Dotted notebook page with neat handwriting', caption: 'Dot-grid notes page' },
-  { src: 'https://images.unsplash.com/photo-1488998427799-e3362cec87c3?w=900&q=80', alt: 'Tabbed planner pages fanned out', caption: 'Tabbed section navigation' },
-  { src: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=900&q=80', alt: 'Monthly calendar spread in a notebook', caption: 'Monthly overview' },
-  { src: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=80', alt: 'Lined journal page with a coffee cup', caption: 'Lined journaling pages' },
-]
+// Real interior spreads only. The previous entries were Unsplash stock photos
+// presented as our pages; the "Look Inside" carousel is hidden until actual
+// screenshots of an Arwign notebook are added here (e.g. /images/notebooks/…).
+export const SPREADS: Spread[] = []
 
 export interface Feature { icon: string; title: string; body: string }
 export const FEATURES: Feature[] = [
   { icon: 'link',       title: 'Hyperlinked Navigation', body: 'Tap any tab to jump between sections instantly — no scrolling.' },
-  { icon: 'layers',     title: '200+ Pages of Depth',    body: 'Room to plan a whole year without ever running out of space.' },
   { icon: 'ruler',      title: 'A4 Size',               body: 'Print-ready A4 — sized for your device or printer.' },
   { icon: 'type',       title: 'Lora + Poppins',         body: 'Editorial serif headings paired with clean, modern body type.' },
   { icon: 'tablet',     title: 'App Compatible',         body: 'GoodNotes, Notability, Xodo and any PDF annotation app.' },
@@ -69,12 +65,10 @@ export const STEPS: Step[] = [
 ]
 export const TURNAROUND = '3–5 working days'
 
-// TODO(reviews): swap for real verified reviews when available.
+// Real, verifiable customer reviews only (name as the customer agreed to be
+// shown). The section is hidden while this list is empty.
 export interface Review { name: string; text: string }
-export const REVIEWS: Review[] = [
-  { name: 'Amara N.',  text: 'Exactly the layout I sketched, made beautiful. The sage cover is gorgeous.' },
-  { name: 'Daniel K.', text: 'The team nailed my brief on the first try — it genuinely feels made for me.' },
-]
+export const REVIEWS: Review[] = []
 
 export interface Faq { q: string; a: string }
 export const FAQS: Faq[] = [

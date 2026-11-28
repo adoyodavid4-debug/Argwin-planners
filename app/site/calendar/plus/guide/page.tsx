@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import PlusGuideClient from './PlusGuideClient'
 
-export const metadata: Metadata = { title: 'How to use & integrate — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'How to use & integrate — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function PlusGuideRoute() {

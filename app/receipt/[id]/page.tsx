@@ -10,7 +10,7 @@ import ReceiptActions from './ReceiptActions'
 
 export const dynamic = 'force-dynamic'
 export const metadata: Metadata = {
-  title: 'Receipt — Arwign Planners',
+  title: { absolute: 'Receipt — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

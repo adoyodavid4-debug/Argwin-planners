@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getPlanInfo, meetsPlan } from '@/lib/calendar/plan'
 import PollsClient from './PollsClient'
 
-export const metadata: Metadata = { title: 'Meeting polls · Arwign Calendar', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Meeting polls · Arwign Calendar' }, robots: { index: false, follow: false } }
 
 export default async function PollsPage() {
   const supabase = createServerSupabaseClient()
