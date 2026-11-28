@@ -66,25 +66,59 @@ export interface ProductSchemaProps {
   ratingValue?: number
   reviewCount?: number
   priceValidUntil?: string
+  /** Category name, e.g. "ADHD Planners". */
+  category?: string
+  /** Was-price, shown as a strike-through. */
+  comparePrice?: number | null
+  /** Facts shown as additionalProperty (format, pages, size). */
+  properties?: { name: string; value: string }[]
+  /** Real, approved reviews only. */
+  reviews?: { author: string; rating: number; body: string; date?: string }[]
 }
 
-export function ProductSchema({ name, description, images, price, currency = 'USD', availability = 'InStock', url, sku, ratingValue, reviewCount, priceValidUntil }: ProductSchemaProps) {
+export function ProductSchema({ name, description, images, price, currency = 'USD', availability = 'InStock', url, sku, ratingValue, reviewCount, priceValidUntil, category, comparePrice, properties, reviews }: ProductSchemaProps) {
+  // Offers need a priceValidUntil for merchant listings; a rolling year-end
+  // date is accurate (prices are reviewed at least yearly).
+  const validUntil = priceValidUntil ?? `${new Date().getFullYear() + 1}-12-31`
   const data: Record<string, unknown> = {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name,
     description,
     image: images,
+    url,
     brand: { '@type': 'Brand', name: 'Arwign Planners' },
+    ...(category ? { category } : {}),
     offers: {
       '@type': 'Offer',
       price: price.toFixed(2),
       priceCurrency: currency,
       availability: `https://schema.org/${availability}`,
+      itemCondition: 'https://schema.org/NewCondition',
       url,
-      ...(priceValidUntil ? { priceValidUntil } : {}),
+      priceValidUntil: validUntil,
+      seller: { '@type': 'Organization', '@id': `${BASE}/#org`, name: 'Arwign Planners' },
+      ...(comparePrice && comparePrice > price
+        ? { priceSpecification: [
+            { '@type': 'UnitPriceSpecification', price: price.toFixed(2), priceCurrency: currency },
+            { '@type': 'UnitPriceSpecification', priceType: 'https://schema.org/StrikethroughPrice', price: comparePrice.toFixed(2), priceCurrency: currency },
+          ] }
+        : {}),
     },
     ...(sku ? { sku } : {}),
+    ...(properties && properties.length
+      ? { additionalProperty: properties.map((p) => ({ '@type': 'PropertyValue', name: p.name, value: p.value })) }
+      : {}),
+  }
+
+  if (reviews && reviews.length) {
+    data.review = reviews.slice(0, 10).map((r) => ({
+      '@type': 'Review',
+      author: { '@type': 'Person', name: r.author },
+      reviewRating: { '@type': 'Rating', ratingValue: r.rating, bestRating: 5, worstRating: 1 },
+      reviewBody: r.body,
+      ...(r.date ? { datePublished: r.date.slice(0, 10) } : {}),
+    }))
   }
 
   // Only include aggregateRating when real review data exists

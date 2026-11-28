@@ -2,7 +2,8 @@ import type { Metadata } from 'next'
 import { pageMeta } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
-import { BreadcrumbSchema } from '@/components/seo/JsonLd'
+import { BreadcrumbSchema, FaqSchema } from '@/components/seo/JsonLd'
+import { categorySeo } from '@/lib/category-seo'
 import CategoryClient from './CategoryClient'
 
 const BASE = 'https://www.arwignplanners.com'
@@ -31,9 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .eq('status', 'active')
     .eq('category_id', cat.id)
 
+  const seo = categorySeo(params.slug)
   return pageMeta({
-    title: `Shop ${cat.name}`,
+    title: seo?.title ?? `Shop ${cat.name}`,
     description:
+      seo?.description ??
       cat.description ??
       `Shop our full collection of ${cat.name}. Instant download, PDF & GoodNotes ready. Designed for productivity.`,
     path: `/shop/category/${params.slug}`,
@@ -52,6 +55,7 @@ export default async function CategoryPage({ params }: Props) {
     .single()
 
   if (!category) notFound()
+  const seo = categorySeo(params.slug)
 
   // ── Fetch the full active product set for this category ───
   //    (client handles filtering / sorting / pagination for
@@ -82,7 +86,11 @@ export default async function CategoryPage({ params }: Props) {
         { name: 'Shop', url: `${BASE}/shop` },
         { name: category.name, url: `${BASE}/shop/category/${category.slug}` },
       ]} />
+      {seo && seo.faqs.length > 0 && (
+        <FaqSchema items={seo.faqs.map((f) => ({ question: f.q, answer: f.a }))} />
+      )}
       <CategoryClient
+        seo={seo}
         category={category}
         products={products ?? []}
         relatedCategories={relatedCategories ?? []}

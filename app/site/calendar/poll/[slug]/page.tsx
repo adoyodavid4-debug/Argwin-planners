@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import PollVoteClient from './PollVoteClient'
 
-export const metadata: Metadata = { title: { absolute: 'Vote · Arwign Calendar' } }
+export const metadata: Metadata = { title: { absolute: 'Vote · Arwign Calendar' }, robots: { index: false, follow: false } }
 
 export default async function PublicPollPage({ params }: { params: { slug: string } }) {
   const supabase = createServerSupabaseClient()
