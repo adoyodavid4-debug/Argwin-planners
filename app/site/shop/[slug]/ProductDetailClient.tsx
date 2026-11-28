@@ -36,9 +36,10 @@ function Stars({ value, size = 15 }: { value: number; size?: number }) {
   return <span className="inline-flex items-center gap-0.5" aria-label={`${value.toFixed(1)} out of 5`}>{[1, 2, 3, 4, 5].map((i) => <Star key={i} size={size} strokeWidth={1.6} style={{ fill: i <= Math.round(value) ? 'var(--gold)' : 'transparent', stroke: i <= Math.round(value) ? 'var(--gold)' : 'var(--border)' }} />)}</span>
 }
 
-export default function ProductDetailClient({ product: p, related, reviews, bundleItems, faqs, howToSteps }: {
+export default function ProductDetailClient({ product: p, related, reviews, bundleItems, faqs, howToSteps, imageSizes = {} }: {
   product: P; related: Rel[]; reviews: Rev[]; bundleItems: Bundle[]
   faqs: { question: string; answer: string }[]; howToSteps: { name: string; text: string }[]
+  imageSizes?: Record<string, { width: number; height: number }>
 }) {
   const reduce = useReducedMotion()
   const gallery = useMemo(() => {
@@ -101,8 +102,12 @@ export default function ProductDetailClient({ product: p, related, reviews, bund
                 <Image
                   src={src}
                   alt={`${p.title} — image ${i + 1}`}
-                  width={0}
-                  height={0}
+                  // Real dimensions (read server-side) let the browser reserve the
+                  // space up front. Unknown images fall back to the most common
+                  // product-image shape (4:5) rather than 0×0, which collapsed
+                  // and pushed the page down as each image loaded.
+                  width={imageSizes[src]?.width ?? 2000}
+                  height={imageSizes[src]?.height ?? 2500}
                   sizes="(max-width:1024px) 100vw, 45vw"
                   priority={i === 0}
                   loading={i === 0 ? undefined : 'lazy'}
