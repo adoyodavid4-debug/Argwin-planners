@@ -16,6 +16,7 @@ import { PAYMENTS } from '@/lib/site-config'
 import toast from 'react-hot-toast'
 import QuickViewModal from '@/components/shop/QuickViewModal'
 import type { Product, Category } from '@/types/database'
+import type { CategorySeo } from '@/lib/category-seo'
 
 // ── Per-category copy & accent ────────────────────────────────
 const CATEGORY_META: Record<string, {
@@ -198,6 +199,7 @@ const compactNum = (n: number) =>
   n >= 1000 ? `${(n / 1000).toFixed(n >= 10000 ? 0 : 1)}k` : `${n}`
 
 interface Props {
+  seo?:              CategorySeo | null
   category:          Category
   products:          Product[]
   relatedCategories: Category[]
@@ -229,8 +231,13 @@ function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
   return <>{compactNum(Math.max(0, Math.round(to)))}{suffix}</>
 }
 
-export default function CategoryClient({ category, products, relatedCategories }: Props) {
-  const meta = CATEGORY_META[category.slug] ?? { ...defaultMeta, headline: category.name }
+export default function CategoryClient({ seo, category, products, relatedCategories }: Props) {
+  const baseMeta = CATEGORY_META[category.slug] ?? { ...defaultMeta, headline: category.name }
+  // Search-focused copy (lib/category-seo.ts) wins over the visual defaults.
+  const meta = seo
+    ? { ...baseMeta, headline: seo.h1, subheadline: seo.eyebrow, description: seo.intro }
+    : baseMeta
+  const faqs = seo?.faqs?.length ? seo.faqs : FAQS
 
   // ── Facets derived from the full product set ────────────────
   const priceBounds = useMemo<[number, number]>(() => {
@@ -665,8 +672,39 @@ export default function CategoryClient({ category, products, relatedCategories }
       <section className="border-t py-14" style={{ borderColor: 'var(--border)', background: 'var(--bg-secondary)' }}>
         <div className="container-site max-w-3xl mx-auto text-center">
           <div className="divider-gold mb-6" />
-          <h2 className="font-display text-2xl mb-4" style={{ color: 'var(--text-primary)' }}>{meta.seoTitle}</h2>
-          <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{meta.seoBody}</p>
+          {seo ? (
+            <div className="text-left space-y-8">
+              {seo.sections.map((sec) => (
+                <div key={sec.heading}>
+                  <h2 className="font-display text-2xl mb-3 text-center" style={{ color: 'var(--text-primary)' }}>{sec.heading}</h2>
+                  {sec.body.map((para, i) => (
+                    <p key={i} className="text-sm leading-relaxed mb-3" style={{ color: 'var(--text-secondary)' }}>{para}</p>
+                  ))}
+                </div>
+              ))}
+              {[
+                { title: 'Popular picks', items: (seo.picks ?? []).map((x) => ({ label: x.label, href: `/shop/${x.slug}` })) },
+                { title: 'Guides', items: (seo.guides ?? []).map((x) => ({ label: x.label, href: `/blog/${x.slug}` })) },
+              ].filter((g) => g.items.length > 0).map((g) => (
+                <div key={g.title} className="text-center">
+                  <h3 className="text-xs uppercase tracking-widest font-semibold mb-3" style={{ color: 'var(--gold)', letterSpacing: '0.12em' }}>{g.title}</h3>
+                  <ul className="flex flex-wrap justify-center gap-2">
+                    {g.items.map((it) => (
+                      <li key={it.href}>
+                        <Link href={it.href} className="inline-block px-3 py-1.5 rounded-full border text-xs font-medium hover:underline"
+                          style={{ borderColor: 'var(--border)', background: 'var(--bg-card)', color: 'var(--text-primary)' }}>{it.label}</Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <>
+              <h2 className="font-display text-2xl mb-4" style={{ color: 'var(--text-primary)' }}>{meta.seoTitle}</h2>
+              <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>{meta.seoBody}</p>
+            </>
+          )}
         </div>
       </section>
 
@@ -678,7 +716,7 @@ export default function CategoryClient({ category, products, relatedCategories }
             <h2 className="font-display text-display-sm" style={{ color: 'var(--text-primary)' }}>Frequently Asked</h2>
           </div>
           <div className="flex flex-col gap-3">
-            {FAQS.map((f, i) => <FaqItem key={i} {...f} />)}
+            {faqs.map((f, i) => <FaqItem key={i} {...f} />)}
           </div>
         </div>
       </section>

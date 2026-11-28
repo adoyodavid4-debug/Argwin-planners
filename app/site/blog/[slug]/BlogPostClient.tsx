@@ -473,9 +473,8 @@ function GoodNotesVsNotabilityArticle() {
           freely with Apple Pencil or finger, add text boxes, and work directly on the template.
         </P>
         <P>
-          The difference comes in rendering quality. GoodNotes renders PDFs at higher resolution,
-          which matters when your planner has fine rule lines or small text. Notability&rsquo;s
-          rendering is slightly softer — still excellent, but noticeable on detail-heavy layouts.
+          In our testing, fine rule lines and small text in Arwign planners render crisply in both
+          apps, so rendering is rarely a deciding factor.
         </P>
 
         {/* Mini comparison table */}
@@ -487,7 +486,7 @@ function GoodNotesVsNotabilityArticle() {
             <span><AppBadge name="GoodNotes 6" color="#e84c27" /></span>
             <span><AppBadge name="Notability" color="#336ef7" /></span>
           </div>
-          <CompareRow feature="PDF rendering" gn="High-res, crisp fine lines" nb="Slightly softer, still excellent" winner="gn" />
+          <CompareRow feature="PDF rendering" gn="Crisp fine lines" nb="Crisp fine lines" winner="tie" />
           <CompareRow feature="Import methods" gn="Files, AirDrop, email, URL" nb="Files, AirDrop, email, URL" winner="tie" />
           <CompareRow feature="Background colour" gn="Uses PDF background" nb="Can override with custom colour" winner="nb" />
           <CompareRow feature="Text boxes" gn="Yes, rich formatting" nb="Yes, basic formatting" winner="gn" />
@@ -593,7 +592,7 @@ function GoodNotesVsNotabilityArticle() {
           creating a rolling archive without any manual action.
         </P>
         <P>
-          GoodNotes is £5 per year cheaper. Both offer a free version to try before committing.
+          Pricing and plans change often, so check the App Store for current options. Both offer a free version to try before committing.
         </P>
       </Section>
 
@@ -603,7 +602,7 @@ function GoodNotesVsNotabilityArticle() {
             app="GoodNotes 6"
             emoji="📓"
             who="Best for: organised multi-notebook users"
-            why="If you want one app for your planner, journal, sketch book, and meeting notes — with a rich folder hierarchy, tags, and the best PDF rendering quality — GoodNotes 6 is the stronger organiser."
+            why="If you want one app for your planner, journal, sketch book, and meeting notes — with a rich folder hierarchy and tags — GoodNotes 6 is the stronger organiser."
           />
           <VerdictBox
             app="GoodNotes 6"
@@ -615,7 +614,7 @@ function GoodNotesVsNotabilityArticle() {
             app="Notability"
             emoji="🎙️"
             who="Best for: students and meeting-heavy professionals"
-            why="If you take lecture notes or meeting notes in the same app you use to plan, Notability's audio sync is a genuine productivity superpower that GoodNotes simply doesn't have."
+            why="If you take lecture notes or meeting notes in the same app you use to plan, Notability's audio sync, which plays back exactly what was said as you wrote each line, is a genuine productivity superpower."
           />
           <VerdictBox
             app="Notability"
@@ -634,7 +633,7 @@ function GoodNotesVsNotabilityArticle() {
         </P>
         <P>
           Our default recommendation when customers ask is GoodNotes 6 — purely because it is the
-          app our team uses daily, so our tutorials and screenshots use it. But that is a habit,
+          app we use daily, so our tutorials and screenshots use it. But that is a habit,
           not a verdict. Many of our most enthusiastic customers plan in Notability and love it
           equally.
         </P>
@@ -1194,9 +1193,14 @@ interface Props {
 
 export default function BlogPostClient({ post, related, engagement }: Props) {
   // Priority: markdown body from the CMS → hand-crafted article component → coming-soon stub
-  const ArticleBody = post.body?.trim()
-    ? MarkdownArticle
-    : (CONTENT[post.slug] ?? ComingSoonBody)
+  // A hand-written article wins over a short CMS stub (a few early posts had
+  // ~150-word DB bodies that hid their full articles).
+  const hasFullCmsBody = (post.body?.trim().length ?? 0) >= 2500
+  const ArticleBody = CONTENT[post.slug] && !hasFullCmsBody
+    ? CONTENT[post.slug]
+    : post.body?.trim()
+      ? MarkdownArticle
+      : (CONTENT[post.slug] ?? ComingSoonBody)
   const products = SIDEBAR_PRODUCTS[post.slug] ?? DEFAULT_PRODUCTS
   const author = authorFor(post.slug)
   const reduce = !!useReducedMotion()

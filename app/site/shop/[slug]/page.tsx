@@ -5,13 +5,12 @@ import {
   ProductSchema,
   BreadcrumbSchema,
   FaqSchema,
-  HowToSchema,
   ItemListSchema,
 } from '@/components/seo/JsonLd'
 import ProductDetailClient from './ProductDetailClient'
 import TrackView from '@/components/analytics/TrackView'
 import { descriptionExcerpt, descriptionTagline } from '@/lib/richtext'
-import { productSizes, joinList } from '@/lib/product-specs'
+import { productSizes, productPageCount, joinList } from '@/lib/product-specs'
 
 const BASE = 'https://www.arwignplanners.com'
 
@@ -122,6 +121,7 @@ export default async function ProductPage({ params }: Props) {
 
   const productUrl = `${BASE}/shop/${p.slug}`
   const sizes = productSizes(p.planner_files, p.description)
+  const pages = productPageCount(p.page_count, p.description)
   const howToSteps = [
     { name: 'Purchase & download', text: 'Add to cart, complete checkout — receive an instant download link.' },
     { name: 'Open the file', text: `Open the PDF in your preferred app (${(p.file_formats as string[] | null)?.join(', ') ?? 'PDF'}).` },
@@ -149,6 +149,15 @@ export default async function ProductPage({ params }: Props) {
     <>
       <ProductSchema name={p.title} description={descriptionExcerpt(p.description, 5000)} images={(p.images as string[] | null) ?? []}
         price={p.price} currency={p.currency ?? 'USD'} url={productUrl} sku={p.id}
+        category={cat?.name}
+        comparePrice={p.compare_price}
+        properties={[
+          { name: 'Format', value: ((p.file_formats as string[] | null) ?? ['PDF']).join(', ') },
+          ...(sizes.length ? [{ name: 'Size', value: sizes.join(', ') }] : []),
+          ...(pages ? [{ name: 'Pages', value: String(pages) }] : []),
+          { name: 'Delivery', value: 'Instant digital download' },
+        ]}
+        reviews={reviews.filter((r) => r.body).map((r) => ({ author: r.reviewer_name, rating: r.rating, body: r.body, date: r.created_at }))}
         ratingValue={p.rating_count ? p.rating_avg ?? undefined : undefined} reviewCount={p.rating_count || undefined} />
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE },
@@ -157,7 +166,6 @@ export default async function ProductPage({ params }: Props) {
         { name: p.title, url: productUrl },
       ]} />
       {faqs.length > 0 && <FaqSchema items={faqs.map((f) => ({ question: f.question, answer: f.answer }))} />}
-      <HowToSchema name={`How to use ${p.title}`} description={`Step-by-step guide to download and use the ${p.title}.`} steps={howToSteps} />
       {bundleItems.length > 0 && (
         <ItemListSchema name={`What's included in ${p.title}`} url={productUrl}
           items={bundleItems.map((item, i) => ({ name: item.title, url: `${BASE}/shop/${item.slug}`, position: i + 1 }))} />
