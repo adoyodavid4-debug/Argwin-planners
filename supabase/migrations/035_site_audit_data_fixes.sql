@@ -33,19 +33,20 @@ AND    quote IN (
 -- 3. Duplicate listing: /shop/the-weekly-table-2 is identical to
 --    /shop/the-weekly-table. next.config.js now 301s the duplicate URL;
 --    archive the row so it leaves listings, search and the sitemap.
+--    Same for /shop/the-whole-picture, an identical copy (same PDF) of
+--    /shop/the-whole-picture-budget-planner, which is kept because it has orders.
+--    (Applied to production 2026-11-28.)
 UPDATE products
 SET    status = 'archived'
-WHERE  slug = 'the-weekly-table-2'
+WHERE  slug IN ('the-weekly-table-2', 'the-whole-picture')
 AND    status = 'active'
-AND    EXISTS (SELECT 1 FROM products WHERE slug = 'the-weekly-table' AND status = 'active');
+AND    NOT EXISTS (SELECT 1 FROM order_items oi WHERE oi.product_id = products.id);
 
 -- ------------------------------------------------------------
 -- NOT automated (needs a human decision) — run these SELECTs and fix by hand:
 --
--- a) Other possible duplicates (room-to-breathe ×3, the-whole-picture ×2):
---    SELECT slug, title, price, status, created_at FROM products
---    WHERE slug ~ '^(room-to-breathe|the-whole-picture)(-\d+)?$' ORDER BY slug;
---    Archive the copies, then add a 301 for each in next.config.js.
+-- a) room-to-breathe ×3 were checked: three different PDFs, so they are
+--    distinct products (consider clearer titles), not duplicates.
 --
 -- b) Wedding planner filed under Business Planners:
 --    SELECT p.slug, c.slug FROM products p JOIN categories c ON c.id = p.category_id
@@ -61,9 +62,10 @@ AND    EXISTS (SELECT 1 FROM products WHERE slug = 'the-weekly-table' AND status
 -- d) Fill in page_count where it's NULL (the product page now falls back to
 --    the "N pages" in the description, but the column is the source of truth).
 --
--- e) Underscore slugs (wisdom_the_scope_of_understanding,
---    open_tabs_adhd_mental_load_planner): rename to hyphens, then add 301s
---    from the old slugs in next.config.js in the same deploy.
+-- e) Underscore slugs — run AFTER the code from this commit is deployed
+--    (the product page redirects between _ and - spellings either way):
+--    UPDATE products SET slug = replace(slug, '_', '-')
+--    WHERE slug IN ('wisdom_the_scope_of_understanding', 'open_tabs_adhd_mental_load_planner');
 --
 -- f) site_settings.social_pinterest — the footer uses it (pinterest.com/adoyodavid)
 --    while code/schema use pinterest.com/arwignplanners. Pick one and set

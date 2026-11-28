@@ -1,4 +1,4 @@
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 import type { Metadata } from 'next'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import {
@@ -97,7 +97,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const p = await getProduct(params.slug)
-  if (!p) notFound()
+  if (!p) {
+    // Two products moved from underscore to hyphen slugs. Redirect between the
+    // spellings so links work both before and after the DB rename is applied.
+    const alt = params.slug.includes('_') ? params.slug.replace(/_/g, '-') : params.slug.replace(/-/g, '_')
+    if (alt !== params.slug && (await getProduct(alt))) {
+      // Underscore → hyphen is the permanent move; the reverse is only a
+      // stop-gap until the rename lands, so it must not be cached as permanent.
+      if (alt.includes('_')) redirect(`/shop/${alt}`)
+      permanentRedirect(`/shop/${alt}`)
+    }
+    notFound()
+  }
 
   const cat = p.category as unknown as { name: string; slug: string } | null
   const faqs = ((p.product_faqs as Array<{ question: string; answer: string; sort_order: number }> | null) ?? [])

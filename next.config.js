@@ -130,6 +130,7 @@ const nextConfig = {
       { source: '/shop/notebooks', destination: '/shop/category/digital-notebooks', permanent: true },
       // Duplicate product listing → the original.
       { source: '/shop/the-weekly-table-2', destination: '/shop/the-weekly-table', permanent: true },
+      { source: '/shop/the-whole-picture',  destination: '/shop/the-whole-picture-budget-planner', permanent: true },
       // The internal /site/* route tree must never be reachable directly — it
       // served duplicate pages. Redirects match only the URL the browser asked
       // for, so the beforeFiles rewrites below (clean URL → /site/*) are not
