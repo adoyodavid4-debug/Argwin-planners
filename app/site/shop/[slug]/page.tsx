@@ -9,6 +9,7 @@ import {
 } from '@/components/seo/JsonLd'
 import ProductDetailClient from './ProductDetailClient'
 import TrackView from '@/components/analytics/TrackView'
+import { getImageSizes } from '@/lib/image-size'
 import { descriptionExcerpt, descriptionTagline } from '@/lib/richtext'
 import { productSizes, productPageCount, joinList } from '@/lib/product-specs'
 
@@ -74,7 +75,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const ogImageUrl = p.og_image
     ?? `${BASE}/api/og?title=${encodeURIComponent(p.title)}&subtitle=${encodeURIComponent(descriptionTagline(p.description, 110))}&image=${encodeURIComponent(p.thumbnail ?? '')}`
   return {
-    title: (p.meta_title && p.meta_title.trim()) || p.title,
+    // Long product names drop the " | Arwign Planners" suffix so the name
+    // itself isn't truncated in results (Google shows the site name anyway).
+    title: (() => {
+      const t = (p.meta_title && p.meta_title.trim()) || p.title
+      return t.length > 42 ? { absolute: t } : t
+    })(),
     description: plainDesc,
     alternates: { canonical: `${BASE}/shop/${p.slug}` },
     openGraph: {
@@ -113,11 +119,20 @@ export default async function ProductPage({ params }: Props) {
   const faqs = ((p.product_faqs as Array<{ question: string; answer: string; sort_order: number }> | null) ?? [])
     .sort((a, b) => a.sort_order - b.sort_order)
 
-  const [bundleItems, related, reviews] = await Promise.all([
+  // Real pixel sizes for the gallery so the browser reserves the right space
+  // (no layout shift while images load). Same order/dedupe as the client.
+  const galleryUrls = Array.from(new Set(
+    [p.thumbnail, ...((p.images as string[] | null) ?? []), ...((p.preview_pages as string[] | null) ?? [])]
+      .filter((u): u is string => Boolean(u)),
+  ))
+  const [bundleItems, related, reviews, sizesList] = await Promise.all([
     p.is_bundle ? getBundleItems((p.bundle_items as string[] | null) ?? []) : Promise.resolve([]),
     getRelated(p.category_id ?? null, p.id),
     getReviews(p.id),
+    getImageSizes(galleryUrls),
   ])
+  const imageSizes: Record<string, { width: number; height: number }> = {}
+  galleryUrls.forEach((u, i) => { const sz = sizesList[i]; if (sz) imageSizes[u] = sz })
 
   const productUrl = `${BASE}/shop/${p.slug}`
   const sizes = productSizes(p.planner_files, p.description)
@@ -180,6 +195,7 @@ export default async function ProductPage({ params }: Props) {
         bundleItems={bundleItems as any}
         faqs={faqs}
         howToSteps={howToSteps}
+        imageSizes={imageSizes}
       />
     </>
   )
