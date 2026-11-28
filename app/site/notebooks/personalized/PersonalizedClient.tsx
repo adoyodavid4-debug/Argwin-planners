@@ -233,13 +233,13 @@ export default function PersonalizedClient() {
       {/* ══ INTERIOR PREVIEW ══════════════════════════════════ */}
       <section className="container-site py-16">
         <motion.div {...reveal()} className="max-w-2xl mb-8">
-          <p className="text-xs uppercase tracking-widest font-semibold mb-2" style={{ color: 'var(--gold)', letterSpacing: '0.12em' }}>Look Inside</p>
+          <p className="text-xs uppercase tracking-widest font-semibold mb-2" style={{ color: 'var(--gold)', letterSpacing: '0.12em' }}>{SPREADS.length ? 'Look Inside' : 'Inside every notebook'}</p>
           <h2 className="font-display text-display-sm mb-2" style={{ color: 'var(--text-primary)' }}>Hyperlinked, beautifully laid out</h2>
-          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>A glimpse of the interior spreads and tab navigation you can tailor.</p>
+          <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>{SPREADS.length ? 'A glimpse of the interior spreads and tab navigation you can tailor.' : 'What every personalised notebook is built around.'}</p>
         </motion.div>
         <motion.div {...reveal(0.05)} className="grid lg:grid-cols-5 gap-8 items-start">
-          <div className="lg:col-span-3 min-w-0"><InteriorCarousel spreads={SPREADS} /></div>
-          <div className="lg:col-span-2 min-w-0 flex flex-col gap-3">
+          {SPREADS.length > 0 && <div className="lg:col-span-3 min-w-0"><InteriorCarousel spreads={SPREADS} /></div>}
+          <div className={SPREADS.length > 0 ? 'lg:col-span-2 min-w-0 flex flex-col gap-3' : 'lg:col-span-5 min-w-0 grid sm:grid-cols-2 gap-3'}>
             {FEATURES.slice(0, 4).map((f) => { const Icon = FEAT_ICON[f.icon] ?? Sparkles; return (
               <div key={f.title} className="flex items-start gap-3 p-4 rounded-2xl border" style={{ borderColor: 'var(--border)', background: 'var(--bg-card)' }}>
                 <div className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style={{ background: 'rgba(var(--gold-rgb),0.12)' }}><Icon size={18} style={{ color: 'var(--gold)' }} /></div>
@@ -287,7 +287,8 @@ export default function PersonalizedClient() {
         </div>
       </section>
 
-      {/* ══ SOCIAL PROOF ══════════════════════════════════════ */}
+      {/* ══ SOCIAL PROOF (real reviews only) ══════════════════ */}
+      {REVIEWS.length > 0 && (
       <section className="border-t py-16" style={{ borderColor: 'var(--border)', background: 'var(--bg-secondary)' }}>
         <div className="container-site">
           <motion.div {...reveal()} className="text-center mb-10">
@@ -308,6 +309,7 @@ export default function PersonalizedClient() {
           </div>
         </div>
       </section>
+      )}
 
       {/* ══ FAQ ═══════════════════════════════════════════════ */}
       <section className="container-site py-16 max-w-2xl mx-auto">

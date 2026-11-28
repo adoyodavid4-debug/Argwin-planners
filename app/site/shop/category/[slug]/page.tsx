@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
 import { notFound } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
@@ -16,23 +17,28 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const supabase = createServerSupabaseClient()
   const { data: cat } = await supabase
     .from('categories')
-    .select('name, description')
+    .select('id, name, description')
     .eq('slug', params.slug)
     .single()
 
-  if (!cat) return { title: 'Not Found' }
+  if (!cat) return { title: 'Not Found', robots: { index: false, follow: false } }
 
-  return {
-    title: `${cat.name} — Premium Digital & Printable Planners | Arwign`,
+  // An empty category is a thin page — keep it reachable but out of the index
+  // (the sitemap drops it too) until it has products.
+  const { count } = await supabase
+    .from('products')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'active')
+    .eq('category_id', cat.id)
+
+  return pageMeta({
+    title: `Shop ${cat.name}`,
     description:
       cat.description ??
       `Shop our full collection of ${cat.name}. Instant download, PDF & GoodNotes ready. Designed for productivity.`,
-    alternates: { canonical: `https://www.arwignplanners.com/shop/category/${params.slug}` },
-    openGraph: {
-      title: `${cat.name} | Arwign Planners`,
-      description: cat.description ?? `Premium ${cat.name} — instant download.`,
-    },
-  }
+    path: `/shop/category/${params.slug}`,
+    robots: (count ?? 0) === 0 ? { index: false, follow: true } : undefined,
+  })
 }
 
 export default async function CategoryPage({ params }: Props) {
@@ -73,8 +79,8 @@ export default async function CategoryPage({ params }: Props) {
     <>
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE },
-        { name: 'Shop', url: `${BASE}/site/shop` },
-        { name: category.name, url: `${BASE}/site/shop/category/${category.slug}` },
+        { name: 'Shop', url: `${BASE}/shop` },
+        { name: category.name, url: `${BASE}/shop/category/${category.slug}` },
       ]} />
       <CategoryClient
         category={category}

@@ -1,16 +1,19 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGES } from '@/lib/seo'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import BestSellersClient from './BestSellersClient'
 
 export const revalidate = 300
 
 export const metadata: Metadata = {
-  title: 'Best Selling Planners — Our Most-Loved Designs | Arwign',
+  title: { absolute: 'Best Selling Planners — Our Most-Loved Designs | Arwign Planners' },
   description: 'Shop our best selling digital and printable planners. Customer favourites, highest rated, most downloaded — all in one place. Instant download.',
   alternates: { canonical: 'https://www.arwignplanners.com/best-sellers' },
   openGraph: {
     title: 'Best Sellers | Arwign Planners',
     description: 'Our most loved planners — top rated, most downloaded, customer favourites.',
+    images: DEFAULT_OG_IMAGES,
+    url: 'https://www.arwignplanners.com/best-sellers',
   },
 }
 

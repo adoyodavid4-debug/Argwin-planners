@@ -7,11 +7,12 @@ import {
   ChevronRight, ChevronDown, Search, SlidersHorizontal, Grid3X3, Grid2X2,
   List as ListIcon, X, Download, Star, Zap, Smartphone, RefreshCcw,
   ShoppingCart, Heart, Eye, Check, Shield, CreditCard, Clock, ArrowUp,
-  Scale, Sparkles, Layers, Tag as TagIcon, Plus, ArrowRight, Quote,
+  Scale, Sparkles, Layers, Tag as TagIcon, Plus, ArrowRight,
   BadgeCheck, Calendar, Link2, Palette, Tablet, Printer,
 } from 'lucide-react'
 import { useCartStore, useWishlistStore } from '@/lib/store'
 import { stripHtml } from '@/lib/richtext'
+import { PAYMENTS } from '@/lib/site-config'
 import toast from 'react-hot-toast'
 import QuickViewModal from '@/components/shop/QuickViewModal'
 import type { Product, Category } from '@/types/database'
@@ -37,25 +38,25 @@ const CATEGORY_META: Record<string, {
       { icon: Zap,         label: 'Instant Download' },
       { icon: Smartphone,  label: 'GoodNotes & Notability' },
       { icon: RefreshCcw,  label: 'Undated — Start Anytime' },
-      { icon: Download,    label: 'PDF, GN5, GN6, Notability' },
+      { icon: Download,    label: 'Hyperlinked PDF' },
     ],
     seoTitle: 'Why Choose an Arwign Digital Planner?',
     seoBody: 'Our digital planners are designed specifically for iPad and tablet users who want the tactile joy of planning without the waste of paper. Every spread is hyperlinked — tap the tabs to jump between daily, weekly, monthly and yearly views instantly. Compatible with GoodNotes 5 & 6, Notability, Xodo, and any PDF annotation app. Each planner is undated, so you can start any day of the year and never waste a page.',
   },
   'printable-planners': {
     headline: 'Printable Planners',
-    subheadline: 'Print at Home · A4 Ready',
+    subheadline: 'Print at Home',
     description: 'Beautiful printable planner pages designed to look stunning on paper. Print at home, bind yourself, and enjoy a tactile planning experience.',
     accentColor: 'var(--blush)',
     bgGradient: 'linear-gradient(135deg, rgba(232,197,192,0.20) 0%, rgba(247,242,232,0.60) 100%)',
     features: [
       { icon: Download,    label: 'Instant PDF Download' },
       { icon: RefreshCcw,  label: 'Print Unlimited Copies' },
-      { icon: Smartphone,  label: 'A4 Size Included' },
+      { icon: Smartphone,  label: 'Sizes Listed per Product' },
       { icon: Zap,         label: 'Ring-Binder & Disc Ready' },
     ],
     seoTitle: 'Why Our Printable Planners Stand Out',
-    seoBody: 'Each printable planner is meticulously designed with print-safe margins, bleed lines, and colour profiles optimised for home inkjet and laser printers. Sized in A4 so it fits standard ring binders. Download once, print as many times as you need — for yourself, gifts, or your whole team.',
+    seoBody: 'Each printable planner is meticulously designed with print-safe margins, bleed lines, and colour profiles optimised for home inkjet and laser printers. Each product lists the paper sizes it includes. Download once, print as many times as you need — for yourself, gifts, or your whole team.',
   },
   'budget-planners': {
     headline: 'Budget Planners',
@@ -124,13 +125,13 @@ const CATEGORY_META: Record<string, {
     accentColor: 'var(--gold)',
     bgGradient: 'linear-gradient(135deg, rgba(160,131,14,0.18) 0%, rgba(205,199,190,0.12) 100%)',
     features: [
-      { icon: Zap,         label: 'Up to 65% Off Individual Price' },
+      { icon: Zap,         label: 'Priced Below Buying Separately' },
       { icon: Download,    label: 'Multiple Planners in One' },
       { icon: Smartphone,  label: 'Mix of Digital & Printable' },
       { icon: RefreshCcw,  label: 'Perfect as a Gift' },
     ],
     seoTitle: 'The Smart Way to Build Your Planning System',
-    seoBody: 'Why buy one planner when you can own your complete productivity system? Our bundles pair complementary planners together — budget + finance, student + habit, wellness + journal — at prices that make it a no-brainer. Each bundle includes all file formats and is delivered instantly to your email.',
+    seoBody: 'Why buy one planner when you can own your complete productivity system? Our bundles pair complementary planners together — budget + finance, student + habit, wellness + journal — at a lower price than buying them one by one. Each bundle page lists exactly what\'s included, and it\'s delivered instantly.',
   },
   'content-planner': {
     headline: 'Content Planner',
@@ -222,22 +223,10 @@ function Stars({ value, size = 13 }: { value: number; size?: number }) {
 }
 
 // ── Animated count-up number ──────────────────────────────────
+// Rendered as a plain number so the server HTML (what crawlers and slow
+// connections see) carries the real figure — no client-side count-up.
 function CountUp({ to, suffix = '' }: { to: number; suffix?: string }) {
-  const [n, setN] = useState(0)
-  useEffect(() => {
-    let raf = 0
-    const start = performance.now()
-    const dur = 900
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - start) / dur)
-      const eased = 1 - Math.pow(1 - p, 3)
-      setN(Math.round(to * eased))
-      if (p < 1) raf = requestAnimationFrame(tick)
-    }
-    raf = requestAnimationFrame(tick)
-    return () => cancelAnimationFrame(raf)
-  }, [to])
-  return <>{compactNum(n)}{suffix}</>
+  return <>{compactNum(Math.max(0, Math.round(to)))}{suffix}</>
 }
 
 export default function CategoryClient({ category, products, relatedCategories }: Props) {
@@ -386,18 +375,10 @@ export default function CategoryClient({ category, products, relatedCategories }
 
   const accent = meta.accentColor === 'var(--gold)' ? 'var(--gold)' : meta.accentColor
 
-  // ── JSON-LD structured data ─────────────────────────────────
+  // ── JSON-LD structured data (BreadcrumbList lives in page.tsx) ─
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
-      {
-        '@type': 'BreadcrumbList',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.arwignplanners.com' },
-          { '@type': 'ListItem', position: 2, name: 'Shop', item: 'https://www.arwignplanners.com/shop' },
-          { '@type': 'ListItem', position: 3, name: category.name },
-        ],
-      },
       {
         '@type': 'ItemList',
         numberOfItems: filtered.length,
@@ -457,11 +438,13 @@ export default function CategoryClient({ category, products, relatedCategories }
 
             {/* Live stats */}
             <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.5, delay: 0.15 }}
-              className="grid grid-cols-3 gap-2 sm:gap-3 flex-shrink-0">
+              className="flex gap-2 sm:gap-3 flex-shrink-0">
               {[
-                { value: <CountUp to={stats.count} suffix="+" />, label: 'Designs' },
-                { value: <span className="inline-flex items-center gap-1"><Star size={18} style={{ fill: 'var(--gold)', stroke: 'var(--gold)' }} />{stats.avg.toFixed(1)}</span>, label: 'Avg Rating' },
-                { value: <CountUp to={stats.downloads || stats.count * 120} suffix="+" />, label: 'Downloads' },
+                { value: <CountUp to={stats.count} />, label: stats.count === 1 ? 'Design' : 'Designs' },
+                // Real data only: the rating shows once a product has reviews,
+                // downloads once there are recorded downloads.
+                ...(stats.avg > 0 ? [{ value: <span className="inline-flex items-center gap-1"><Star size={18} style={{ fill: 'var(--gold)', stroke: 'var(--gold)' }} />{stats.avg.toFixed(1)}</span>, label: 'Avg Rating' }] : []),
+                ...(stats.downloads > 0 ? [{ value: <CountUp to={stats.downloads} suffix="+" />, label: 'Downloads' }] : []),
               ].map((s, i) => (
                 <div key={i} className="text-center px-2 sm:px-4 py-3 rounded-2xl border min-w-0"
                   style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
@@ -478,7 +461,7 @@ export default function CategoryClient({ category, products, relatedCategories }
               { icon: Zap,        label: 'Instant Download' },
               { icon: Shield,     label: 'Secure Checkout' },
               { icon: Smartphone, label: 'Works on Any Device' },
-              { icon: CreditCard, label: 'Card · PayPal' },
+              { icon: CreditCard, label: PAYMENTS.short },
             ].map(({ icon: Icon, label }) => (
               <div key={label} className="flex items-center gap-2 text-xs font-medium" style={{ color: 'var(--text-secondary)' }}>
                 <Icon size={14} style={{ color: 'var(--gold)' }} />{label}
@@ -622,7 +605,7 @@ export default function CategoryClient({ category, products, relatedCategories }
       </div>
 
       {/* ══ WHAT'S INSIDE ═════════════════════════════════════ */}
-      <WhatsInside accent={accent} bgGradient={meta.bgGradient} />
+      <WhatsInside accent={accent} bgGradient={meta.bgGradient} formats={allFormats} />
 
       {/* ══ HOW IT WORKS ══════════════════════════════════════ */}
       <HowItWorks />
@@ -631,7 +614,6 @@ export default function CategoryClient({ category, products, relatedCategories }
       <DeviceShowcase categoryName={category.name} />
 
       {/* ══ TESTIMONIALS ══════════════════════════════════════ */}
-      <Testimonials categoryName={category.name} rating={stats.avg} />
 
       {/* ══ RECENTLY VIEWED ═══════════════════════════════════ */}
       {mounted && recentlyViewed.length > 0 && (
@@ -1202,14 +1184,16 @@ function CompareModal({ products, onClose }: { products: Product[]; onClose: () 
 }
 
 // ── What's inside ─────────────────────────────────────────────
-function WhatsInside({ accent, bgGradient }: { accent: string; bgGradient: string }) {
+function WhatsInside({ accent, bgGradient, formats }: { accent: string; bgGradient: string; formats: string[] }) {
+  // Only claims that hold for EVERY product in the shop. Per-product facts
+  // (pages, sizes, date range, formats) live on each product page.
   const items = [
-    { icon: Link2,    title: 'Hyperlinked Navigation',  body: 'Tap any tab to jump between yearly, monthly, weekly and daily views — instantly.' },
-    { icon: Calendar, title: '12 Months · 52 Weeks',     body: 'Complete monthly spreads, weekly layouts and daily pages for a full year of planning.' },
+    { icon: Link2,    title: 'Hyperlinked Navigation',  body: 'Tap the tabs to jump between sections instantly instead of scrolling.' },
     { icon: Palette,  title: 'Beautiful Themes',          body: 'Curated colour palettes and elegant typography designed to make you want to plan.' },
-    { icon: RefreshCcw, title: 'Undated & Reusable',      body: 'Start any day, any month. Never waste a page and reuse it year after year.' },
-    { icon: Layers,   title: 'Every File Format',         body: 'PDF, GoodNotes, Notability and print-ready A4 included in every purchase.' },
-    { icon: BadgeCheck, title: 'Free Lifetime Updates',   body: 'Buy once and re-download improved versions from your account, forever.' },
+    { icon: Layers,   title: 'Clear File Details',        body: formats.length
+        ? `Planners here come as ${formats.join(', ')}. Each product page lists exactly which formats, sizes and how many pages you get.`
+        : 'Each product page lists exactly which formats, sizes and how many pages you get.' },
+    { icon: BadgeCheck, title: 'Re-download Any Time',    body: 'Your files stay in your account, so you can download them again whenever you need.' },
   ]
   return (
     <section className="border-t py-16" style={{ borderColor: 'var(--border)', background: bgGradient }}>
@@ -1219,7 +1203,7 @@ function WhatsInside({ accent, bgGradient }: { accent: string; bgGradient: strin
           <h2 className="font-display text-display-sm mb-3" style={{ color: 'var(--text-primary)' }}>What&rsquo;s Inside Every Planner</h2>
           <p className="text-sm" style={{ color: 'var(--text-secondary)' }}>Each planner is packed with the details that make planning effortless and a joy to return to.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {items.map(({ icon: Icon, title, body }, i) => (
             <motion.div key={title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.06 }}
               className="p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-product" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
@@ -1239,7 +1223,7 @@ function WhatsInside({ accent, bgGradient }: { accent: string; bgGradient: strin
 // ── How it works ──────────────────────────────────────────────
 function HowItWorks() {
   const steps = [
-    { icon: ShoppingCart, title: 'Choose Your Planner', body: 'Pick a design you love and check out securely with card or PayPal.' },
+    { icon: ShoppingCart, title: 'Choose Your Planner', body: 'Pick a design you love and check out securely with PayPal or a Visa / Mastercard card.' },
     { icon: Download,     title: 'Download Instantly',  body: 'Your files arrive by email and in your account the moment payment clears.' },
     { icon: Sparkles,     title: 'Start Planning',       body: 'Import to GoodNotes or print at home and begin building the life you want.' },
   ]
@@ -1298,7 +1282,7 @@ function DeviceShowcase({ categoryName }: { categoryName: string }) {
           className="grid grid-cols-2 gap-4">
           {[
             { n: 'PDF', l: 'Fully Hyperlinked' },
-            { n: 'A4', l: 'Print Ready' },
+            { n: 'Print', l: 'Ready at Home' },
             { n: '100%', l: 'Instant Access' },
             { n: '30-Day', l: 'Happiness Promise' },
           ].map((s) => (
@@ -1313,44 +1297,6 @@ function DeviceShowcase({ categoryName }: { categoryName: string }) {
   )
 }
 
-// ── Testimonials ──────────────────────────────────────────────
-function Testimonials({ categoryName, rating }: { categoryName: string; rating: number }) {
-  const reviews = [
-    { name: 'Amara N.',    grad: 'linear-gradient(135deg,#B8A9D4,#7B6FAE)', text: `The hyperlinks make it so fast to navigate — I've finally stuck to a routine.` },
-    { name: 'Daniel K.',   grad: 'linear-gradient(135deg,#A0830E,#C4A538)', text: `Downloaded it in seconds and had it in GoodNotes before my coffee was ready.` },
-  ]
-  return (
-    <section className="border-t py-16" style={{ borderColor: 'var(--border)', background: 'var(--bg-secondary)' }}>
-      <div className="container-site">
-        <div className="text-center mb-12">
-          {rating > 0 && (
-            <div className="flex items-center justify-center gap-2 mb-3">
-              <Stars value={rating} size={18} />
-              <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{rating.toFixed(1)} out of 5</span>
-            </div>
-          )}
-          <h2 className="font-display text-display-sm" style={{ color: 'var(--text-primary)' }}>What Planners Say</h2>
-        </div>
-        <div className="grid md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-          {reviews.map((r, i) => (
-            <motion.div key={r.name} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.45, delay: i * 0.1 }}
-              className="p-6 rounded-2xl border flex flex-col" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-              <Quote size={26} style={{ color: 'var(--gold)', opacity: 0.4 }} className="mb-3" />
-              <Stars value={5} size={13} />
-              <p className="text-sm leading-relaxed my-4 flex-1" style={{ color: 'var(--text-secondary)' }}>&ldquo;{r.text}&rdquo;</p>
-              <div className="flex items-center gap-3 pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
-                <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: r.grad }}>{r.name.charAt(0)}</div>
-                <div>
-                  <p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{r.name}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
 
 // ── Why Arwign comparison ─────────────────────────────────────
 function WhyArwign() {

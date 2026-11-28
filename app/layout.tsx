@@ -75,18 +75,19 @@ export const metadata: Metadata = {
     images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'Arwign Planners — Plan Your Best Life' }],
   },
 
+  // Only the card type and handle live here. Title, description and image are
+  // deliberately NOT set at the root: Next.js fills them from each page's own
+  // openGraph/title/description, so a shared product shows its own card on X.
   twitter: {
     card: 'summary_large_image',
-    title: 'Arwign Planners — Premium Digital & Printable Planners',
-    description: 'Premium digital planners, printable planners, and productivity tools.',
-    images: ['/twitter-card.jpg'],
     creator: '@arwignplanners',
   },
 
+  // No root index/follow: indexable is the default, and a root "index, follow"
+  // was emitted alongside Next's own noindex on the 404 page (two conflicting
+  // robots tags). Pages that must stay out of the index set robots themselves.
   robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true, 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
+    googleBot: { 'max-video-preview': -1, 'max-image-preview': 'large', 'max-snippet': -1 },
   },
 
   icons: {

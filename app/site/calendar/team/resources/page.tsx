@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadTeamWorkspace } from '@/lib/calendar/team'
 import ResourcesClient from './ResourcesClient'
 
-export const metadata: Metadata = { title: 'Rooms & Resources — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Rooms & Resources — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function ResourcesRoute() {

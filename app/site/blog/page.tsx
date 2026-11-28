@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { DEFAULT_OG_IMAGES } from '@/lib/seo'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { type BlogPost, STATIC_POSTS } from './blog-data'
 import { BreadcrumbSchema } from '@/components/seo/JsonLd'
@@ -7,7 +8,7 @@ import BlogClient from './BlogClient'
 const BASE = 'https://www.arwignplanners.com'
 
 export const metadata: Metadata = {
-  title: 'Planning Tips, Guides & Inspiration — Arwign Blog',
+  title: { absolute: 'Planning Tips, Guides & Inspiration — Arwign Blog' },
   description:
     'Discover planning tips, productivity guides, digital planner tutorials, and lifestyle inspiration from the Arwign Planners team.',
   alternates: {
@@ -17,6 +18,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'The Arwign Blog — Planning Tips & Inspiration',
     description: 'Productivity guides, digital planner tutorials, and planning inspiration.',
+    images: DEFAULT_OG_IMAGES,
+    url: 'https://www.arwignplanners.com/blog',
   },
 }
 
@@ -56,7 +59,7 @@ export default async function BlogPage({
     <>
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE },
-        { name: 'Blog', url: `${BASE}/site/blog` },
+        { name: 'Blog', url: `${BASE}/blog` },
       ]} />
       <BlogClient
         posts={posts}

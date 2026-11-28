@@ -12,7 +12,7 @@ import PurchaseTracking from './PurchaseTracking'
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Order Confirmed — Arwign Planners',
+  title: { absolute: 'Order Confirmed — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

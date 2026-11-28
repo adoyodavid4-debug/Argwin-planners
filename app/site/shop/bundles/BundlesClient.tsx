@@ -96,6 +96,21 @@ function BundleCard({ bundle, index }: { bundle: Product; index: number }) {
 }
 
 export default function BundlesClient({ featured, sections }: Props) {
+  // Hero copy is built from the bundles that actually exist — no promised
+  // themes or savings figures beyond what's in the catalogue.
+  const all = [...(featured ? [featured] : []), ...sections.flatMap((s) => s.items)]
+  const unique = all.filter((b, i) => all.findIndex((x) => x.id === b.id) === i)
+  const maxSave = unique.reduce((m, b) => Math.max(m, savingsPct(b)), 0)
+  const themes = sections.filter((s) => s.title !== 'More Ways to Bundle & Save').map((s) => s.title.toLowerCase())
+  const heroText = unique.length === 0
+    ? 'New bundles are on the way. In the meantime, browse the full shop.'
+    : [
+        unique.length === 1
+          ? 'One carefully paired set of planners, priced below buying each one separately.'
+          : `${unique.length} curated sets of planners${themes.length ? `, covering ${themes.slice(0, 4).join(', ')}` : ''}.`,
+        maxSave > 0 ? `${unique.length === 1 ? 'It saves' : 'Save up to'} ${maxSave}% vs buying separately.` : '',
+      ].filter(Boolean).join(' ')
+
   return (
     <div className="w-full" style={{ background: 'var(--bg-primary)' }}>
 
@@ -126,8 +141,7 @@ export default function BundlesClient({ featured, sections }: Props) {
               Planner Bundles
             </h1>
             <p className="text-sm leading-relaxed max-w-xl" style={{ color: 'var(--text-secondary)' }}>
-              Pick a collection built around what you're going through — calm and wellness, new motherhood,
-              ADHD-friendly planning, student life, and more. Each bundle saves you up to 35% vs buying separately.
+              {heroText}
             </p>
           </motion.div>
         </div>
@@ -227,9 +241,9 @@ export default function BundlesClient({ featured, sections }: Props) {
             The Smart Way to Build Your Planning System
           </h2>
           <p className="text-sm leading-relaxed" style={{ color: 'var(--text-secondary)' }}>
-            Why buy one planner when you can own a complete, themed system? Our bundles pair complementary planners
-            together — wellness + habit tracking, budget + bill checklists, academic + study sessions — at prices
-            that make it a no-brainer. Each bundle includes every file format listed and is delivered instantly.
+            A bundle pairs planners that work well together at a lower price than buying them one by one. Each
+            bundle page lists exactly which planners and file formats are included, and everything is delivered
+            as an instant download.
           </p>
         </div>
       </section>

@@ -4,7 +4,7 @@ import { createServerSupabaseClient, createServiceRoleClient } from '@/lib/supab
 import NotebooksListClient from './NotebooksListClient'
 
 export const metadata: Metadata = {
-  title: 'My Notebooks — Arwign Planners',
+  title: { absolute: 'My Notebooks — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

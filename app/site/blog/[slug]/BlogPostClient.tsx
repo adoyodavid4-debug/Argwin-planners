@@ -742,7 +742,7 @@ const SIDEBAR_PRODUCTS: Record<string, BlogProduct[]> = {
   ],
   'adhd-friendly-planning-what-works': [
     { name: 'Neurodivergent Set — ADHD-Friendly Planner', price: '$13.99', href: '/shop/neurodivergent-set-adhd-friendly-planner', blurb: 'Built for the moments planning falls apart — capture-first, low-scroll, and designed for restarts.' },
-    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open_tabs_adhd_mental_load_planner' },
+    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open-tabs-adhd-mental-load-planner' },
     { name: 'Running on Empty', price: '$13.99', href: '/shop/running-on-empty' },
   ],
   'spoon-theory-planning-low-energy-week': [
@@ -839,7 +839,7 @@ const SIDEBAR_PRODUCTS: Record<string, BlogProduct[]> = {
     { name: 'The Deep Dive', price: '$12.99', href: '/shop/the-deep-dive' },
   ],
   'mental-load-household-cognitive-labour': [
-    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open_tabs_adhd_mental_load_planner', blurb: 'Built for exactly this — get every open tab out of your head and into one shared, visible place.' },
+    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open-tabs-adhd-mental-load-planner', blurb: 'Built for exactly this — get every open tab out of your head and into one shared, visible place.' },
     { name: 'A Place for Everything', price: '$12.99', href: '/shop/a-place-for-everything' },
     { name: 'Clear Mind, Clear Desk', price: '$12.99', href: '/shop/clear-mind-clear-desk' },
   ],
@@ -895,7 +895,7 @@ const SIDEBAR_PRODUCTS: Record<string, BlogProduct[]> = {
     { name: 'THE COUNT.', price: '$20.00', href: '/shop/the-count' },
   ],
   'christmas-without-the-resentment': [
-    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open_tabs_adhd_mental_load_planner', blurb: 'Get the invisible Christmas to-do list out of one person\'s head and into a shared, visible place everyone can see.' },
+    { name: 'Open Tabs — ADHD Mental Load Planner', price: '$13.99', href: '/shop/open-tabs-adhd-mental-load-planner', blurb: 'Get the invisible Christmas to-do list out of one person\'s head and into a shared, visible place everyone can see.' },
     { name: 'A Place for Everything', price: '$12.99', href: '/shop/a-place-for-everything' },
     { name: 'Off the Clock — A Work–Life Balance Planner', price: '$13.99', href: '/shop/off-the-clock-a-worklife-balance-planner' },
   ],

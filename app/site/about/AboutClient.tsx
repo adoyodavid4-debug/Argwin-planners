@@ -11,12 +11,6 @@ import {
 const BRAND_GREEN = '#2E4A38' // forest-green brand mark
 
 // ── Data ──────────────────────────────────────────────────────
-const STATS = [
-  { icon: Download, value: '50+',  label: 'Planner designs' },
-  { icon: Star,     value: '200+', label: 'Designed templates' },
-  { icon: Users,    value: '9',    label: 'Collections' },
-  { icon: Globe,    value: '2022', label: 'Crafting since' },
-]
 
 const VALUES = [
   { icon: Heart,   title: 'Warm & inclusive design', body: 'Calm, non-clinical layouts made for real, busy, wonderfully imperfect lives.' },
@@ -27,7 +21,7 @@ const VALUES = [
 
 const CRAFT = [
   { icon: Link2,  title: 'Hyperlinked navigation', body: 'Tap any tab to jump between views instantly.' },
-  { icon: Ruler,  title: 'A4 ready',            body: 'Print-ready A4 in every download.' },
+  { icon: Ruler,  title: 'Print ready',         body: 'Print-ready PDFs — each product lists the sizes it includes.' },
   { icon: Palette,title: 'A warm, calm palette',    body: 'Cream, peach, sage, golden and terracotta.' },
   { icon: Type,   title: 'Lora + Poppins',          body: 'Editorial serif headings, clean modern body.' },
   { icon: Tablet, title: 'App compatible',          body: 'GoodNotes, Notability, Xodo and any PDF app.' },
@@ -41,23 +35,27 @@ const MAKER_STEPS = [
   { icon: Leaf,    title: 'Made to last',         body: 'Undated, so you can begin whenever you’re ready and come back year after year.' },
 ]
 
-// TODO(reviews): swap for real verified reviews when available.
-const TESTIMONIALS = [
-  { quote: 'Arwign is the first planner that actually stayed on my iPad for more than a week.', name: 'Amara N.', role: 'Teacher, Chicago', grad: 'linear-gradient(135deg,#B8A9D4,#7B6FAE)' },
-  { quote: 'The budget planner genuinely helped my savings habits — I finally stick to my targets.', name: 'James K.', role: 'Accountant, London', grad: 'linear-gradient(135deg,#A0830E,#C4A538)' },
-]
 
 const JOURNEY = [
   { year: '2022', title: 'A blank notebook', body: 'Frustrated with every planner on the market, we designed our own.' },
   { year: '2023', title: 'Word got around', body: 'Friends, then strangers, wanted a copy — and Arwign was born.' },
-  { year: 'Today', title: 'A growing collection', body: '50+ products across 9 categories, with more on the way.' },
 ]
 
-function Stars({ value = 5, size = 13 }: { value?: number; size?: number }) {
-  return <span className="inline-flex gap-0.5" aria-label={`${value} out of 5`}>{[1, 2, 3, 4, 5].map((i) => <Star key={i} size={size} style={{ fill: i <= value ? 'var(--gold)' : 'transparent', stroke: i <= value ? 'var(--gold)' : 'var(--border)' }} />)}</span>
-}
 
-export default function AboutClient() {
+export interface AboutStats { products: number; collections: number }
+
+export default function AboutClient({ stats }: { stats: AboutStats }) {
+  // Live catalogue numbers (passed from the server) — never hand-typed figures
+  // that drift out of date.
+  const STATS = [
+    { icon: Download, value: String(stats.products),    label: 'Products' },
+    { icon: Users,    value: String(stats.collections), label: 'Collections' },
+    { icon: Globe,    value: '2022',                    label: 'Crafting since' },
+  ]
+  const journey = [
+    ...JOURNEY,
+    { year: 'Today', title: 'A growing collection', body: `${stats.products} products across ${stats.collections} collections, with more on the way.` },
+  ]
   const reduce = useReducedMotion()
   const heroRef = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] })
@@ -92,7 +90,7 @@ export default function AboutClient() {
               <motion.p {...heroIn(0.16)} className="text-base leading-relaxed max-w-md mb-9" style={{ color: 'var(--text-secondary)' }}>
                 Arwign makes warm, inclusive planners and notebooks that feel good to use — so organising your life feels less like a chore and more like a small daily kindness.
               </motion.p>
-              <motion.div {...heroIn(0.24)} className="grid grid-cols-2 sm:grid-cols-4 gap-5 max-w-lg">
+              <motion.div {...heroIn(0.24)} className="grid grid-cols-3 gap-5 max-w-lg">
                 {STATS.map(({ icon: Icon, value, label }) => (
                   <div key={label}>
                     <div className="flex mb-1.5" style={{ color: 'var(--gold)' }}><Icon size={15} /></div>
@@ -139,7 +137,7 @@ export default function AboutClient() {
                 <p>Today we design every product the same way we designed that first one: obsessively, with a real person in front of us, asking <em>&ldquo;would they actually use this?&rdquo;</em> every step of the way.</p>
               </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                {['✦ Est. 2022', '◆ 50+ products designed', '❋ Made for real planners'].map((t, i) => (
+                {['✦ Est. 2022', `◆ ${stats.products} products designed`, '❋ Made for real planners'].map((t, i) => (
                   <span key={t} className="px-4 py-2 rounded-full border text-xs font-medium" style={{ background: i === 0 ? 'rgba(var(--gold-rgb),0.09)' : 'var(--bg-secondary)', borderColor: i === 0 ? 'rgba(var(--gold-rgb),0.25)' : 'var(--border)', color: i === 0 ? 'var(--gold-dark)' : 'var(--text-secondary)' }}>{t}</span>
                 ))}
               </div>
@@ -246,27 +244,6 @@ export default function AboutClient() {
         </div>
       </section>
 
-      {/* ══ 6. SOCIAL PROOF ════════════════════════════════════ */}
-      <section className="py-20 border-b" style={{ borderColor: 'var(--border)' }}>
-        <div className="container-site">
-          <motion.div {...reveal()} className="text-center mb-14">
-            <h2 className="font-display text-4xl" style={{ color: 'var(--text-primary)' }}>Words from our planners</h2>
-          </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-3xl mx-auto">
-            {TESTIMONIALS.map((t, i) => (
-              <motion.figure key={t.name} {...reveal(i * 0.08)} className="p-6 rounded-2xl border flex flex-col" style={{ background: 'var(--bg-card)', borderColor: 'var(--border)' }}>
-                <Quote size={22} style={{ color: 'var(--gold)', opacity: 0.4 }} className="mb-3" />
-                <Stars size={13} />
-                <p className="text-sm leading-relaxed my-4 flex-1" style={{ color: 'var(--text-secondary)' }}>&ldquo;{t.quote}&rdquo;</p>
-                <figcaption className="flex items-center gap-3 pt-3 border-t" style={{ borderColor: 'var(--border)' }}>
-                  <span className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-bold text-white" style={{ background: t.grad }}>{t.name.charAt(0)}</span>
-                  <div><p className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{t.name}</p><p className="text-[11px]" style={{ color: 'var(--sage)' }}>{t.role}</p></div>
-                </figcaption>
-              </motion.figure>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* ══ 7. JOURNEY ═════════════════════════════════════════ */}
       <section className="py-20 border-b" style={{ background: 'var(--bg-secondary)', borderColor: 'var(--border)' }}>
@@ -276,7 +253,7 @@ export default function AboutClient() {
             <h2 className="font-display text-4xl" style={{ color: 'var(--text-primary)' }}>The journey so far</h2>
           </motion.div>
           <div className="grid md:grid-cols-3 gap-6 relative">
-            {JOURNEY.map((m, i) => (
+            {journey.map((m, i) => (
               <motion.div key={m.year} {...reveal(i * 0.1)} className="text-center flex flex-col items-center">
                 <div className="w-14 h-14 rounded-full flex items-center justify-center mb-4 font-display text-sm font-bold" style={{ background: 'var(--bg-card)', border: '2px solid var(--gold)', color: 'var(--gold-dark)' }}>{m.year}</div>
                 <h3 className="font-semibold text-base mb-1.5" style={{ color: 'var(--text-primary)' }}>{m.title}</h3>

@@ -17,13 +17,8 @@ export const SIZES: SizeOpt[] = [
 
 // TODO(spreads): replace with real interior renders when available.
 export interface Spread { src: string; alt: string; caption: string }
-export const SPREADS: Spread[] = [
-  { src: 'https://images.unsplash.com/photo-1517842645767-c639042777db?w=900&q=80', alt: 'Open notebook with a weekly layout and a pen', caption: 'Hyperlinked weekly spread' },
-  { src: 'https://images.unsplash.com/photo-1531346878377-a5be20888e57?w=900&q=80', alt: 'Dotted notebook page with neat handwriting', caption: 'Dot-grid notes page' },
-  { src: 'https://images.unsplash.com/photo-1488998427799-e3362cec87c3?w=900&q=80', alt: 'Tabbed planner pages fanned out', caption: 'Tabbed section navigation' },
-  { src: 'https://images.unsplash.com/photo-1606326608606-aa0b62935f2b?w=900&q=80', alt: 'Monthly calendar spread in a notebook', caption: 'Monthly overview' },
-  { src: 'https://images.unsplash.com/photo-1455390582262-044cdead277a?w=900&q=80', alt: 'Lined journal page beside a coffee cup', caption: 'Lined journaling pages' },
-]
+// Stock photos removed — add real interior screenshots here if this is used.
+export const SPREADS: Spread[] = []
 
 export interface Feature { icon: string; title: string; body: string }
 export const FEATURES: Feature[] = [
@@ -45,12 +40,9 @@ export const WHATS_INSIDE: InsideItem[] = [
   { icon: 'hash',     title: 'Index & Numbering', body: 'A linked index keeps everything findable.' },
 ]
 
-// TODO(reviews): swap for real verified reviews when available.
+// Real, verifiable customer reviews only. Hidden while empty.
 export interface Review { name: string; text: string }
-export const REVIEWS: Review[] = [
-  { name: 'Lena M.',  text: 'The hyperlinks are a game-changer — my whole system finally lives in one tidy notebook.' },
-  { name: 'Daniel K.', text: 'Downloaded it in seconds and set it up in GoodNotes before my coffee was ready.' },
-]
+export const REVIEWS: Review[] = []
 
 export interface Faq { q: string; a: string }
 export const FAQS: Faq[] = [

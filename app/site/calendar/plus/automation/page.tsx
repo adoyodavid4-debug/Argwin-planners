@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import AutomationClient from './AutomationClient'
 
-export const metadata: Metadata = { title: 'Automation & Rules — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Automation & Rules — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function AutomationRoute() {

@@ -1,6 +1,8 @@
 // Type-safe JSON-LD components — one per schema type.
 // All render a <script type="application/ld+json"> in the <head> (via Next.js <head> injection or direct JSX).
 
+import { CONTACT } from '@/lib/site-config'
+
 interface BaseProps { children?: never }
 
 // ─── Shared helpers ──────────────────────────────────────────────────────────
@@ -30,13 +32,8 @@ export function OrganizationSchema(_props: BaseProps = {}) {
           url: BASE,
           logo: `${BASE}/logo.png`,
           description: 'Premium digital and printable planners for productivity, wellness, and organization.',
-          sameAs: [
-            'https://instagram.com/arwignplanners',
-            'https://youtube.com/@arwignplanners',
-            'https://pinterest.com/arwignplanners',
-            'https://tiktok.com/@arwignplanners',
-          ],
-          contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: 'support@arwignplanners.com' },
+          sameAs: Object.values(CONTACT.social),
+          contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT.supportEmail },
         },
         {
           '@type': 'WebSite',
@@ -224,7 +221,9 @@ export function ArticleSchema({ headline, description, image, url, datePublished
       url,
       datePublished,
       ...(dateModified ? { dateModified } : {}),
-      author: { '@type': 'Person', name: authorName },
+      author: authorName === 'Arwign Planners'
+        ? { '@type': 'Organization', name: authorName, url: BASE }
+        : { '@type': 'Person', name: authorName },
       publisher: { '@type': 'Organization', name: 'Arwign Planners', logo: { '@type': 'ImageObject', url: `${BASE}/logo.png` } },
       mainEntityOfPage: { '@type': 'WebPage', '@id': url },
     }} />

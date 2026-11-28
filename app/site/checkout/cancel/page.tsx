@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { ShoppingBag } from 'lucide-react'
 
 export const metadata: Metadata = {
-  title: 'Checkout Cancelled — Arwign Planners',
+  title: { absolute: 'Checkout Cancelled — Arwign Planners' },
   robots: { index: false, follow: false },
 }
 

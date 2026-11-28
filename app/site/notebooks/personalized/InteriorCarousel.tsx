@@ -47,7 +47,7 @@ export default function InteriorCarousel({ spreads }: { spreads: Spread[] }) {
           <button key={idx} onClick={() => setI(idx)} aria-label={`View ${s.caption}`} aria-current={idx === i}
             className="relative flex-shrink-0 rounded-xl overflow-hidden transition-all"
             style={{ width: 84, height: 56, outline: idx === i ? '2px solid var(--gold)' : 'none', outlineOffset: 2, opacity: idx === i ? 1 : 0.65 }}>
-            <Image src={s.src} alt="" fill loading="lazy" sizes="84px" className="object-cover" />
+            <Image src={s.src} alt={s.alt} fill loading="lazy" sizes="84px" className="object-cover" />
           </button>
         ))}
       </div>

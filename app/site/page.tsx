@@ -11,7 +11,7 @@ import FeaturedBlog from './_home/FeaturedBlog'
 import type { Product } from '@/types/database'
 
 export const metadata: Metadata = {
-  title: 'Arwign Planners — Premium Digital & Printable Planners',
+  title: { absolute: 'Arwign Planners — Premium Digital & Printable Planners' },
   description: 'Shop premium digital planners, printable planners, budget trackers, habit trackers, wellness planners, and ADHD planners. Instant download. GoodNotes ready.',
   alternates: { canonical: 'https://www.arwignplanners.com' },
 }

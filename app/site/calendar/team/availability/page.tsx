@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { loadTeamWorkspace } from '@/lib/calendar/team'
 import AvailabilityClient from './AvailabilityClient'
 
-export const metadata: Metadata = { title: 'Availability Finder — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Availability Finder — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function AvailabilityRoute() {

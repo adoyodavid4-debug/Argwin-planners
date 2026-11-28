@@ -14,7 +14,7 @@ export interface NavItem {
   children?: { label: string; href: string }[]
 }
 
-const DEFAULT_ANNOUNCEMENT = '✦ Free instant download on all digital planners · Shop Now ✦'
+const DEFAULT_ANNOUNCEMENT = '✦ Instant download on every digital planner · Shop Now ✦'
 
 const navLinks: NavItem[] = [
   { label: 'Home', href: '/' },
@@ -46,7 +46,7 @@ const navLinks: NavItem[] = [
   },
   { label: 'Arwign Calendar', href: '/calendar' },
   { label: 'Blog',         href: '/blog' },
-  { label: 'Contact',      href: '/site/contact' },
+  { label: 'Contact',      href: '/contact' },
 ]
 
 export default function Navbar({

@@ -5,7 +5,7 @@ import { loadPlusWorkspace } from '@/lib/calendar/plus'
 import { getPlanInfo } from '@/lib/calendar/plan'
 import SubscriptionClient from './SubscriptionClient'
 
-export const metadata: Metadata = { title: 'Subscription — Arwign Plus', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Subscription — Arwign Plus' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function SubscriptionRoute() {

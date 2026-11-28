@@ -1,20 +1,22 @@
 import type { Metadata } from 'next'
+import { pageMeta } from '@/lib/seo'
+import { PAYMENTS } from '@/lib/site-config'
 import LegalShell, { LSection } from '@/components/legal/LegalShell'
 import { FaqSchema } from '@/components/seo/JsonLd'
 
 const BASE = 'https://www.arwignplanners.com'
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMeta({
   title: 'FAQ — Frequently Asked Questions',
   description: 'Answers about Arwign Planners: what you receive, delivery, compatible apps, sizes, payments, refunds, and licensing.',
-  alternates: { canonical: `${BASE}/faq` },
-}
+  path: '/faq',
+})
 
 const GROUPS: { title: string; qa: { q: string; a: string }[] }[] = [
   {
     title: 'Orders & delivery',
     qa: [
-      { q: 'What will I receive?', a: 'A high-resolution, fully hyperlinked PDF planner in A4, ready to use in your favourite app or to print at home. Your planners are undated, so you can start any time and reuse them year after year.' },
+      { q: 'What will I receive?', a: 'A high-resolution, fully hyperlinked PDF planner, ready to use in your favourite app or to print at home. Each product page lists exactly what’s included — sizes, page count and file formats.' },
       { q: 'How fast is delivery?', a: 'Instant. A secure download link is emailed to you the moment your payment clears, and every purchase is also saved to your account so you can re-download it any time.' },
       { q: 'I didn’t receive my download — what should I do?', a: 'First check your spam or promotions folder, then log in to your account where all your files are stored. If it’s still missing, email support@arwignplanners.com with your order number and we’ll sort it out quickly.' },
     ],
@@ -23,17 +25,17 @@ const GROUPS: { title: string; qa: { q: string; a: string }[] }[] = [
     title: 'Using your planner',
     qa: [
       { q: 'Which apps and devices does it work with?', a: 'Any PDF annotation app — GoodNotes, Notability, and Xodo are the most popular. You can use it on an iPad, Android tablet, or Windows/Mac, or simply print it at home.' },
-      { q: 'What size are the planners?', a: 'A4. The layouts are designed for that page ratio so nothing is cropped or stretched, on screen or in print.' },
+      { q: 'What size are the planners?', a: 'It depends on the planner. Many come in A4, and some also include A5 and/or US Letter. The “At a glance” box on each product page lists the exact sizes in that download.' },
       { q: 'Do the hyperlinks actually work?', a: 'Yes. Tap any tab or contents line to jump straight to that page, and tap the footer mark to glide back — it works seamlessly in GoodNotes and Notability.' },
-      { q: 'Can I print my planner?', a: 'Absolutely. Print the A4 PDF at home or at a print shop, as many times as you like for your personal use.' },
+      { q: 'Can I print my planner?', a: 'Absolutely. Print the PDF at home or at a print shop in any size the product includes, as many times as you like for your personal use.' },
     ],
   },
   {
     title: 'Payment & refunds',
     qa: [
-      { q: 'What payment methods do you accept?', a: 'You can pay securely by card, PayPal, and our other supported providers at checkout. Your card details are handled directly by the payment processor — we never see or store them.' },
+      { q: 'What payment methods do you accept?', a: `You can pay with ${PAYMENTS.sentence}. Your card details are handled directly by the payment processor — we never see or store them.` },
       { q: 'What is your refund policy?', a: 'Because these are instant digital downloads, sales are generally final — but we offer a 30-day happiness guarantee: if anything is wrong with your file, we’ll fix it or refund you. See our Refund Policy for details.' },
-      { q: 'Is checkout secure?', a: 'Yes. The whole site runs over encrypted HTTPS, and payments are processed by trusted providers (PayPal and Paystack).' },
+      { q: 'Is checkout secure?', a: `Yes. The whole site runs over encrypted HTTPS, and payments are processed by trusted providers (${PAYMENTS.providers}).` },
     ],
   },
   {

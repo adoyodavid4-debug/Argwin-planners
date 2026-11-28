@@ -5,7 +5,7 @@ import { loadTeamWorkspace } from '@/lib/calendar/team'
 import { busyIntervalsForUsers } from '@/lib/calendar/busy'
 import CalendarsClient, { type BusyBlock } from './CalendarsClient'
 
-export const metadata: Metadata = { title: 'Shared Calendars — Arwign Teams', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Shared Calendars — Arwign Teams' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 const BUSY_DAYS = 7

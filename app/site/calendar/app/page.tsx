@@ -6,7 +6,7 @@ import { isActiveTeamMember } from '@/lib/calendar/guard'
 import CalendarApp from './CalendarApp'
 
 export const metadata: Metadata = {
-  title: 'Arwign Calendar',
+  title: { absolute: 'Arwign Calendar' },
   robots: { index: false, follow: false },
 }
 

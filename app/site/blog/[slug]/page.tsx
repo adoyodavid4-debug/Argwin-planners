@@ -2,7 +2,7 @@ import { notFound }             from 'next/navigation'
 import type { Metadata }         from 'next'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { type BlogPost, STATIC_POSTS } from '../blog-data'
-import { BreadcrumbSchema } from '@/components/seo/JsonLd'
+import { BreadcrumbSchema, ArticleSchema } from '@/components/seo/JsonLd'
 import BlogPostClient             from './BlogPostClient'
 import TrackView                   from '@/components/analytics/TrackView'
 
@@ -19,16 +19,22 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     (await fetchDbPost(params.slug)) ??
     STATIC_POSTS.find((p) => p.slug === params.slug)
 
-  if (!post) return { title: 'Article not found — Arwign Blog' }
+  if (!post) return { title: 'Article not found', robots: { index: false, follow: false } }
 
+  const url = `${BASE}/blog/${post.slug}`
+  const description = post.excerpt.slice(0, 160)
   return {
-    title:       `${post.title} — Arwign Blog`,
-    description: post.excerpt.slice(0, 160),
-    alternates:  { canonical: `https://www.arwignplanners.com/blog/${post.slug}` },
+    title:       post.title,
+    description,
+    alternates:  { canonical: url },
     openGraph: {
-      title:       post.title,
-      description: post.excerpt.slice(0, 160),
-      images:      post.cover ? [post.cover] : [],
+      type:          'article',
+      url,
+      siteName:      'Arwign Planners',
+      title:         post.title,
+      description,
+      publishedTime: post.publishedAt,
+      images:        post.cover ? [post.cover] : [`${BASE}/og-image.jpg`],
     },
   }
 }
@@ -161,9 +167,16 @@ export default async function BlogPostPage({ params }: Params) {
     <>
       <BreadcrumbSchema items={[
         { name: 'Home', url: BASE },
-        { name: 'Blog', url: `${BASE}/site/blog` },
-        { name: post.title, url: `${BASE}/site/blog/${post.slug}` },
+        { name: 'Blog', url: `${BASE}/blog` },
+        { name: post.title, url: `${BASE}/blog/${post.slug}` },
       ]} />
+      <ArticleSchema
+        headline={post.title}
+        description={post.excerpt.slice(0, 300)}
+        image={post.cover || undefined}
+        url={`${BASE}/blog/${post.slug}`}
+        datePublished={post.publishedAt}
+      />
       {UUID_RE.test(post.id) && <TrackView type="blog" id={post.id} />}
       <BlogPostClient post={post} related={more} engagement={engagement} />
     </>

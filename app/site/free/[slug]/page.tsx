@@ -31,7 +31,7 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   const desc  = (magnet.description_i18n as Record<string, string>)[locale] ?? ''
 
   return {
-    title: `${title} — Free Download | Arwign Planners`,
+    title: `${title} — Free Download`,
     description: desc,
     alternates: { canonical: `https://www.arwignplanners.com/free/${params.slug}` },
     openGraph: {

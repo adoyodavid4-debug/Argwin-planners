@@ -125,6 +125,18 @@ const nextConfig = {
       { source: '/planners',  destination: '/shop', permanent: true },
       { source: '/products',  destination: '/shop', permanent: true },
       { source: '/shop/all',  destination: '/shop', permanent: true },
+      // Shortcut slugs → the real category pages (one hop, no /site/ leak).
+      { source: '/shop/planners',  destination: '/shop/category/digital-planners',  permanent: true },
+      { source: '/shop/notebooks', destination: '/shop/category/digital-notebooks', permanent: true },
+      // Duplicate product listing → the original.
+      { source: '/shop/the-weekly-table-2', destination: '/shop/the-weekly-table', permanent: true },
+      { source: '/shop/the-whole-picture',  destination: '/shop/the-whole-picture-budget-planner', permanent: true },
+      // The internal /site/* route tree must never be reachable directly — it
+      // served duplicate pages. Redirects match only the URL the browser asked
+      // for, so the beforeFiles rewrites below (clean URL → /site/*) are not
+      // affected and cannot loop.
+      { source: '/site',         destination: '/',         permanent: true },
+      { source: '/site/:path*',  destination: '/:path*',   permanent: true },
       // app/auth/register/ is an empty directory — signup lives on the login
       // page's signup tab; send any register links there instead of a 404.
       { source: '/auth/register', destination: '/auth/login?mode=signup', permanent: false },

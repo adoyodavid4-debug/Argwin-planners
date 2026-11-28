@@ -4,7 +4,7 @@ import { createServerSupabaseClient } from '@/lib/supabase/server'
 import { getPlanInfo, meetsPlan } from '@/lib/calendar/plan'
 import BookingPagesClient from './BookingPagesClient'
 
-export const metadata: Metadata = { title: 'Booking Pages — Arwign Calendar', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Booking Pages — Arwign Calendar' }, robots: { index: false, follow: false } }
 export const dynamic = 'force-dynamic'
 
 export default async function BookingPagesRoute() {

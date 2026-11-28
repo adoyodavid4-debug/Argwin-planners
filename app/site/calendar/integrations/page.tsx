@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 import { createServerSupabaseClient } from '@/lib/supabase/server'
 import IntegrationsClient from './IntegrationsClient'
 
-export const metadata: Metadata = { title: 'Integrations · Arwign Calendar', robots: { index: false, follow: false } }
+export const metadata: Metadata = { title: { absolute: 'Integrations · Arwign Calendar' }, robots: { index: false, follow: false } }
 
 export default async function IntegrationsPage() {
   const supabase = createServerSupabaseClient()
